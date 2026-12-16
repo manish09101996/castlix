@@ -168,7 +168,7 @@ class TalentProfile extends Model
             return $this->cover_photo;
         }
 
-        return Storage::disk('public')->url($this->cover_photo);
+        return asset('storage/' . ltrim($this->cover_photo, '/'));
     }
 
     public function getEmbedShowreelUrlAttribute(): ?string

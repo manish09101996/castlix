@@ -36,6 +36,6 @@ class TalentGallery extends Model
             return $this->image_path;
         }
 
-        return Storage::disk('public')->url($this->image_path);
+        return asset('storage/' . ltrim($this->image_path, '/'));
     }
 }

@@ -13,6 +13,7 @@ class EnquiryController extends Controller
     public function index(Request $request): View
     {
         $enquiries = Enquiry::when($request->status, fn ($q, $status) => $q->where('status', $status))
+            ->when($request->type, fn ($q, $type) => $q->where('enquiry_type', $type))
             ->latest()
             ->paginate(15)
             ->withQueryString();
@@ -24,10 +25,20 @@ class EnquiryController extends Controller
     {
         $validated = $request->validate([
             'status' => ['required', 'in:new,contacted,closed'],
+            'admin_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        $enquiry->update(['status' => $validated['status']]);
+        $enquiry->update([
+            'status' => $validated['status'],
+            'admin_notes' => $validated['admin_notes'] ?? $enquiry->admin_notes,
+        ]);
 
-        return back()->with('success', 'Enquiry status updated.');
+        return back()->with('success', 'Enquiry updated.');
+    }
+
+    public function destroy(Enquiry $enquiry): RedirectResponse
+    {
+        $enquiry->delete();
+        return back()->with('success', 'Enquiry deleted.');
     }
 }

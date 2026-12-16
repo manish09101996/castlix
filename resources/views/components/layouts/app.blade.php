@@ -1,7 +1,16 @@
 @props([
-    'title' => 'CASTLIX — Digital Casting & Productions',
-    'metaDescription' => 'CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.',
+    'title' => null,
+    'metaDescription' => null,
 ])
+
+@php
+    $s = $globalSettings ?? [];
+    $resolvedTitle = $title ?: ($s['seo_meta_title'] ?? 'CASTLIX — Digital Casting & Productions');
+    $resolvedMeta = $metaDescription ?: ($s['seo_meta_description'] ?? 'CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.');
+    $gaId = $s['google_analytics_id'] ?? null;
+    $waNumber = preg_replace('/\D+/', '', $s['whatsapp_number'] ?? '919820012345');
+    $waMessage = urlencode($s['whatsapp_message'] ?? 'Hello CASTLIX, I would like to enquire about casting and talent.');
+@endphp
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -9,9 +18,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="{{ $metaDescription }}">
+    <meta name="description" content="{{ $resolvedMeta }}">
 
-    <title>{{ $title }}</title>
+    <title>{{ $resolvedTitle }}</title>
+
+    @if($gaId)
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '{{ $gaId }}');
+        </script>
+    @endif
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -110,7 +129,6 @@
 
                 <!-- Right Actions: Shortlist Heart, Auth, Enquire Now -->
                 <div class="hidden lg:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-                    <!-- Shortlist Counter Badge -->
                     <a href="{{ route('shortlist.index') }}"
                        class="relative inline-flex items-center gap-1.5 rounded-full border border-gold-primary/30 bg-navy-card px-3 py-1.5 text-xs font-medium text-cream-light hover:border-gold-primary transition whitespace-nowrap"
                        title="My Casting Shortlist">
@@ -185,7 +203,7 @@
             </div>
             <a href="{{ route('casting-calls.index') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Casting Calls</a>
             <a href="{{ route('casting-directors') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">For Casting Directors</a>
-            <a href="{{ route('success-stories') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Our Work & Success Stories</a>
+            <a href="{{ route('success-stories') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Our Work &amp; Success Stories</a>
             <a href="{{ route('our-team') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Our Team</a>
             <a href="{{ route('faqs') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">FAQs</a>
             <a href="{{ route('contact') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Contact Us</a>
@@ -243,9 +261,9 @@
                 <button @click="open = false" class="text-cream-light/50 hover:text-cream-light">&times;</button>
             </div>
             <p class="mt-3 text-xs text-cream-light/85 leading-relaxed">
-                Looking to cast talent, book a portfolio shoot, or ask about an audition? Start a WhatsApp chat with our Mumbai casting team.
+                Looking to cast talent, book a portfolio shoot, or ask about an audition? Start a WhatsApp chat with our casting team.
             </p>
-            <a href="https://wa.me/919820012345?text=Hello%20CASTLIX%2C%20I%20would%20like%20to%20enquire%20about%20casting%20and%20talent."
+            <a href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}"
                target="_blank" rel="noopener noreferrer"
                class="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-400 transition">
                 <span>Chat on WhatsApp</span>
@@ -263,29 +281,40 @@
     <!-- Luxury Dark Footer -->
     <footer class="border-t border-gold-primary/20 bg-navy-dark text-cream-light">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-            <!-- Top Strip matching mockup -->
             <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-gold-primary/15 pb-8">
                 <a href="{{ route('home') }}">
                     <x-brand-logo />
                 </a>
 
                 <p class="font-serif text-lg tracking-wide text-cream-light/90">
-                    Talent. <span class="text-gold-primary">Vision.</span> Production.
+                    {{ $s['footer_tagline'] ?? 'Talent. Vision. Production.' }}
                 </p>
 
                 <div class="flex items-center gap-3">
-                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"
-                       class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-                    </a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"
-                       class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
-                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"
-                       class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
-                        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                    </a>
+                    @if(!empty($s['social_instagram']))
+                        <a href="{{ $s['social_instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"
+                           class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($s['social_youtube']))
+                        <a href="{{ $s['social_youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube"
+                           class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($s['social_facebook']))
+                        <a href="{{ $s['social_facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook"
+                           class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($s['social_linkedin']))
+                        <a href="{{ $s['social_linkedin'] }}" target="_blank" rel="noopener" aria-label="LinkedIn"
+                           class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        </a>
+                    @endif
                 </div>
 
                 <a href="{{ route('contact') }}" class="rounded-full border border-gold-primary/60 px-6 py-2 text-xs font-semibold text-cream-light hover:bg-gold-primary hover:text-navy-dark transition">
@@ -293,7 +322,6 @@
                 </a>
             </div>
 
-            <!-- Links & Copyright -->
             <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs text-cream-light/70">
                 <div>
                     <p class="font-semibold uppercase tracking-widest text-gold-primary mb-3">Talent Categories</p>
@@ -323,8 +351,12 @@
                     </ul>
                 </div>
                 <div>
-                    <p class="font-semibold uppercase tracking-widest text-gold-primary mb-3">Mumbai Headquarters</p>
-                    <p class="leading-relaxed">Andheri West, Off Link Road<br>Mumbai 400053, India<br>casting@castlix.com<br>+91 98200 12345</p>
+                    <p class="font-semibold uppercase tracking-widest text-gold-primary mb-3">Headquarters</p>
+                    <p class="leading-relaxed">
+                        {{ $s['address'] ?? 'Andheri West, Off Link Road, Mumbai 400053, India' }}<br>
+                        {{ $s['contact_email'] ?? 'casting@castlix.com' }}<br>
+                        {{ $s['contact_phone'] ?? '+91 98200 12345' }}
+                    </p>
                 </div>
             </div>
 

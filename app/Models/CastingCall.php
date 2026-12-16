@@ -109,6 +109,6 @@ class CastingCall extends Model
             return $this->banner_image;
         }
 
-        return Storage::disk('public')->url($this->banner_image);
+        return asset('storage/' . ltrim($this->banner_image, '/'));
     }
 }

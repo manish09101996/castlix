@@ -5,8 +5,12 @@ use App\Http\Controllers\Admin\CastingCallController as AdminCastingCallControll
 use App\Http\Controllers\Admin\CityController as AdminCityController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
+use App\Http\Controllers\Admin\FaqController as AdminFaqController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\SuccessStoryController as AdminSuccessStoryController;
 use App\Http\Controllers\Admin\TalentController as AdminTalentController;
+use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CastingCallController;
@@ -15,6 +19,17 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ShortlistController;
 use App\Http\Controllers\TalentController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+// Shared hosting fallback for public storage files when symlink cannot be created
+Route::get('/storage/{path}', function (string $path) {
+    $safePath = ltrim(str_replace('..', '', $path), '/');
+    if (! Storage::disk('public')->exists($safePath)) {
+        abort(404);
+    }
+
+    return response()->file(Storage::disk('public')->path($safePath));
+})->where('path', '.*')->name('storage.fallback');
 
 // A. Public Pages
 Route::controller(PageController::class)->group(function () {
@@ -71,25 +86,42 @@ Route::middleware('auth')->controller(DashboardController::class)->group(functio
     Route::put('/dashboard/account', 'updateAccount')->name('dashboard.account.update');
 });
 
-// G. Centralized Admin Dashboard
+// G. Centralized Full-Control Admin Dashboard
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('talent', AdminTalentController::class)->except(['show']);
     Route::patch('talent/{talent}/toggle-publish', [AdminTalentController::class, 'togglePublish'])->name('talent.toggle-publish');
     Route::patch('talent/{talent}/toggle-featured', [AdminTalentController::class, 'toggleFeatured'])->name('talent.toggle-featured');
+    Route::patch('talent/gallery/{gallery}/order', [AdminTalentController::class, 'updateGalleryOrder'])->name('talent.gallery.order');
     Route::delete('talent/gallery/{gallery}', [AdminTalentController::class, 'destroyGallery'])->name('talent.gallery.destroy');
 
     Route::resource('casting-calls', AdminCastingCallController::class);
     Route::patch('applications/{application}/status', [AdminCastingCallController::class, 'updateApplicationStatus'])->name('applications.status');
 
+    Route::resource('success-stories', AdminSuccessStoryController::class)->except(['show']);
+    Route::patch('success-stories/{success_story}/toggle-publish', [AdminSuccessStoryController::class, 'togglePublish'])->name('success-stories.toggle-publish');
+
+    Route::resource('team', AdminTeamMemberController::class)->except(['show']);
+    Route::patch('team/{team}/toggle-active', [AdminTeamMemberController::class, 'toggleActive'])->name('team.toggle-active');
+
+    Route::resource('faqs', AdminFaqController::class)->except(['show']);
+    Route::patch('faqs/{faq}/toggle-active', [AdminFaqController::class, 'toggleActive'])->name('faqs.toggle-active');
+
+    Route::get('pages', [AdminPageController::class, 'index'])->name('pages.index');
+    Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
+    Route::put('pages/{page}', [AdminPageController::class, 'update'])->name('pages.update');
+
+    Route::get('settings', [AdminSettingController::class, 'index'])->name('settings.index');
+    Route::put('settings', [AdminSettingController::class, 'update'])->name('settings.update');
+
     Route::resource('cities', AdminCityController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('age-groups', AdminAgeGroupController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('success-stories', AdminSuccessStoryController::class)->except(['show']);
 
-    Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::resource('users', AdminUserController::class)->except(['show']);
     Route::patch('users/{user}/toggle-active', [AdminUserController::class, 'toggleActive'])->name('users.toggle-active');
 
     Route::get('enquiries', [AdminEnquiryController::class, 'index'])->name('enquiries.index');
     Route::patch('enquiries/{enquiry}/status', [AdminEnquiryController::class, 'updateStatus'])->name('enquiries.status');
+    Route::delete('enquiries/{enquiry}', [AdminEnquiryController::class, 'destroy'])->name('enquiries.destroy');
 });

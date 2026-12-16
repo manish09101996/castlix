@@ -6,9 +6,11 @@ use App\Http\Requests\StoreEnquiryRequest;
 use App\Mail\EnquiryReceivedMail;
 use App\Models\Enquiry;
 use App\Models\Faq;
+use App\Models\Page;
 use App\Models\SiteSetting;
 use App\Models\SuccessStory;
 use App\Models\TalentProfile;
+use App\Models\TeamMember;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
@@ -33,24 +35,28 @@ class PageController extends Controller
         }
 
         $stories = SuccessStory::published()->latest()->take(4)->get();
+        $settings = SiteSetting::allSettings();
 
-        return view('pages.home', compact('featuredTalents', 'stories'));
+        return view('pages.home', compact('featuredTalents', 'stories', 'settings'));
     }
 
     public function about(): View
     {
-        return view('pages.about');
+        $page = Page::findBySlug('about');
+        return view('pages.about', compact('page'));
     }
 
     public function castingDirectors(): View
     {
         $talentCount = TalentProfile::published()->count();
-        return view('pages.casting-directors', compact('talentCount'));
+        $page = Page::findBySlug('casting-directors');
+        return view('pages.casting-directors', compact('talentCount', 'page'));
     }
 
     public function ourTeam(): View
     {
-        return view('pages.our-team');
+        $members = TeamMember::active()->get();
+        return view('pages.our-team', compact('members'));
     }
 
     public function successStories(): View
@@ -67,7 +73,7 @@ class PageController extends Controller
 
     public function contact(): View
     {
-        $settings = SiteSetting::pluck('value', 'key');
+        $settings = SiteSetting::allSettings();
         return view('pages.contact', compact('settings'));
     }
 
@@ -92,7 +98,8 @@ class PageController extends Controller
         ]);
 
         try {
-            Mail::to(config('mail.admin_email'))->send(new EnquiryReceivedMail($enquiry));
+            $adminEmail = SiteSetting::getValue('contact_email') ?: config('mail.admin_email');
+            Mail::to($adminEmail)->send(new EnquiryReceivedMail($enquiry));
         } catch (\Throwable $e) {
             report($e);
         }
@@ -102,11 +109,13 @@ class PageController extends Controller
 
     public function privacyPolicy(): View
     {
-        return view('pages.privacy-policy');
+        $page = Page::findBySlug('privacy-policy');
+        return view('pages.privacy-policy', compact('page'));
     }
 
     public function terms(): View
     {
-        return view('pages.terms');
+        $page = Page::findBySlug('terms-and-conditions');
+        return view('pages.terms', compact('page'));
     }
 }

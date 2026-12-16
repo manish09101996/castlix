@@ -236,4 +236,95 @@ class CastlixPlatformTest extends TestCase
             'category' => 'male_model',
         ]);
     }
+
+    public function test_full_cms_admin_panel_updates_frontend_pages_settings_team_and_faqs(): void
+    {
+        $admin = User::where('email', 'admin@castlix.com')->firstOrFail();
+
+        // 1. Settings CMS updates homepage & footer dynamically
+        $this->actingAs($admin)->put(route('admin.settings.update'), [
+            'tab' => 'homepage',
+            'settings' => [
+                'hero_title' => 'Dynamic Spotlight Headline.',
+                'footer_tagline' => 'Lights. Camera. Castlix.',
+            ],
+        ])->assertRedirect();
+
+        $this->get('/')->assertStatus(200)
+            ->assertSee('Dynamic Spotlight Headline.')
+            ->assertSee('Lights. Camera. Castlix.');
+
+        // 2. Pages CMS updates /about dynamically
+        $aboutPage = \App\Models\Page::findBySlug('about');
+        $this->assertNotNull($aboutPage);
+
+        $this->actingAs($admin)->put(route('admin.pages.update', $aboutPage), [
+            'eyebrow_text' => 'CMS Eyebrow',
+            'page_title' => 'Dynamic About Title',
+            'subtitle' => 'Updated about subtitle.',
+            'section_1_title' => 'Section One Dynamic',
+            'section_1_body' => 'Dynamic body content from admin.',
+            'is_published' => 1,
+        ])->assertRedirect(route('admin.pages.index'));
+
+        $this->get('/about')->assertStatus(200)
+            ->assertSee('Dynamic About Title')
+            ->assertSee('Dynamic body content from admin.');
+
+        // 3. Team CRUD updates /our-team dynamically
+        $this->actingAs($admin)->post(route('admin.team.store'), [
+            'name' => 'Meenakshi Verma',
+            'designation' => 'Senior Casting Associate',
+            'city' => 'Delhi',
+            'sort_order' => 5,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.team.index'));
+
+        $this->get('/our-team')->assertStatus(200)->assertSee('Meenakshi Verma');
+
+        // 4. FAQ CRUD updates /faqs dynamically
+        $this->actingAs($admin)->post(route('admin.faqs.store'), [
+            'category' => 'talent_models',
+            'question' => 'Is there a registration fee?',
+            'answer' => 'No registration fee is charged to create a profile.',
+            'sort_order' => 10,
+            'is_active' => 1,
+        ])->assertRedirect();
+
+        $this->get('/faqs')->assertStatus(200)->assertSee('Is there a registration fee?');
+
+        // 5. Admin Users & Enquiries full management
+        $this->actingAs($admin)->post(route('admin.users.store'), [
+            'name' => 'Test Producer',
+            'email' => 'producer@castlix.com',
+            'phone' => '+91 98000 00000',
+            'role' => 'casting_director',
+            'company_name' => 'Studio X',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.users.index'));
+
+        $this->assertDatabaseHas('users', ['email' => 'producer@castlix.com', 'role' => 'casting_director']);
+
+        $enquiry = Enquiry::create([
+            'name' => 'Lead Inquiry',
+            'email' => 'lead@example.com',
+            'phone' => '+91 98111 22222',
+            'enquiry_type' => 'general',
+            'message' => 'Need 3 actors.',
+            'status' => 'new',
+        ]);
+
+        $this->actingAs($admin)->patch(route('admin.enquiries.status', $enquiry), [
+            'status' => 'contacted',
+            'admin_notes' => 'Called and shared deck.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('enquiries', [
+            'id' => $enquiry->id,
+            'status' => 'contacted',
+            'admin_notes' => 'Called and shared deck.',
+        ]);
+    }
 }

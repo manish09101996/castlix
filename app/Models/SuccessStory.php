@@ -70,6 +70,6 @@ class SuccessStory extends Model
             return $this->cover_image;
         }
 
-        return Storage::disk('public')->url($this->cover_image);
+        return asset('storage/' . ltrim($this->cover_image, '/'));
     }
 }

@@ -25,8 +25,9 @@ class DashboardController extends Controller
         ];
 
         $recentEnquiries = Enquiry::latest()->take(5)->get();
+        $recentApplications = AuditionApplication::with('castingCall')->latest()->take(5)->get();
         $recentTalents = TalentProfile::with('city')->latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentEnquiries', 'recentTalents'));
+        return view('admin.dashboard', compact('stats', 'recentEnquiries', 'recentApplications', 'recentTalents'));
     }
 }

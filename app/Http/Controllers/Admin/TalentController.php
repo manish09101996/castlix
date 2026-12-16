@@ -175,6 +175,17 @@ class TalentController extends Controller
         return back()->with('success', 'Gallery image deleted.');
     }
 
+    public function updateGalleryOrder(Request $request, TalentGallery $gallery): RedirectResponse
+    {
+        $validated = $request->validate([
+            'sort_order' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $gallery->update(['sort_order' => $validated['sort_order']]);
+
+        return back()->with('success', 'Gallery sort order updated.');
+    }
+
     protected function splitCsv(?string $input): array
     {
         return collect(explode(',', (string) $input))

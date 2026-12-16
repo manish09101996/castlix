@@ -19,6 +19,7 @@ class Enquiry extends Model
         'talent_profile_ids',
         'message',
         'status',
+        'admin_notes',
     ];
 
     protected function casts(): array

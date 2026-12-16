@@ -75,6 +75,12 @@ class SuccessStoryController extends Controller
         return redirect()->route('admin.success-stories.index')->with('success', 'Success story updated.');
     }
 
+    public function togglePublish(SuccessStory $successStory): RedirectResponse
+    {
+        $successStory->update(['is_published' => ! $successStory->is_published]);
+        return back()->with('success', 'Publish status updated.');
+    }
+
     public function destroy(SuccessStory $successStory): RedirectResponse
     {
         if ($successStory->cover_image && ! str_starts_with($successStory->cover_image, 'http')) {

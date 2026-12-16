@@ -7,10 +7,12 @@
         'sm' => 'h-9 w-auto',
         default => 'h-11 sm:h-12 w-auto',
     };
+
+    $logoUrl = \App\Models\SiteSetting::getImageUrl('site_logo', asset('images/castlix-logo.png'));
 @endphp
 
 <div {{ $attributes->merge(['class' => 'inline-flex items-center select-none shrink-0']) }}>
-    <img src="{{ asset('images/castlix-logo.png') }}"
+    <img src="{{ $logoUrl }}"
          alt="CASTLIX — Your talent Our spotlight"
          class="{{ $heightClass }} object-contain">
 </div>

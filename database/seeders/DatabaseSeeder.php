@@ -445,26 +445,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 7. FAQs
-        $faqs = [
-            ['category' => 'talent', 'question' => 'How do I get my CASTLIX profile published after registering?', 'answer' => 'Once you register as Talent, complete your portfolio stats, add clear natural-light headshots, and save your profile. Our casting team reviews new profiles within 48 hours before publishing them to the live directory.', 'sort_order' => 1],
-            ['category' => 'talent', 'question' => 'Do I need a professional portfolio shoot before joining?', 'answer' => 'No. Clear, unedited natural-light portraits and a short smartphone intro video are enough to start. You can also book a studio portfolio shoot through CASTLIX.', 'sort_order' => 2],
-            ['category' => 'child_artists', 'question' => 'How does CASTLIX ensure safety for child artists?', 'answer' => 'All child artist profiles and auditions require verified parent or legal guardian involvement. Our studio sessions adhere strictly to child-friendly shoot hours and guardian presence.', 'sort_order' => 1],
-            ['category' => 'child_artists', 'question' => 'What age groups qualify under Child Artists?', 'answer' => 'Child Artists cover ages 0 to 17 across brackets 0–5, 6–12, and 13–17 years.', 'sort_order' => 2],
-            ['category' => 'casting_directors', 'question' => 'Can I shortlist artists without creating an account first?', 'answer' => 'Yes! You can heart and shortlist talent immediately as a guest, and submit a consolidated booking brief from the My Shortlist page. If you register or log in later, your guest shortlist automatically syncs to your account.', 'sort_order' => 1],
-            ['category' => 'casting_directors', 'question' => 'Does CASTLIX coordinate self-tapes and look tests?', 'answer' => 'Yes. Share your script sides or campaign moodboard with our casting desk and we arrange custom self-tapes, availability checks, and studio look tests across 8 cities.', 'sort_order' => 2],
-        ];
-
-        foreach ($faqs as $faq) {
-            Faq::updateOrCreate(
-                ['category' => $faq['category'], 'question' => $faq['question']],
-                array_merge($faq, ['is_active' => true])
-            );
-        }
-
-        // 8. Site Settings
-        SiteSetting::updateOrCreate(['key' => 'contact_email'], ['value' => 'casting@castlix.com', 'group' => 'contact']);
-        SiteSetting::updateOrCreate(['key' => 'contact_phone'], ['value' => '+91 98200 12345', 'group' => 'contact']);
-        SiteSetting::updateOrCreate(['key' => 'address'], ['value' => 'Andheri West, Off Link Road, Mumbai 400053, India', 'group' => 'contact']);
+        // 7. CMS Content (Site Settings, Pages, Team Members, FAQs)
+        $this->call(CmsSeeder::class);
     }
 }

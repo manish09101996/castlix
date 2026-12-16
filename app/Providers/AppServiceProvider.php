@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\SiteSetting;
 use App\Services\ShortlistService;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -29,8 +30,15 @@ class AppServiceProvider extends ServiceProvider
                 $shortlistIds = [];
             }
 
+            try {
+                $siteSettings = SiteSetting::allSettings();
+            } catch (\Throwable) {
+                $siteSettings = [];
+            }
+
             $view->with('globalShortlistIds', $shortlistIds);
             $view->with('globalShortlistCount', count($shortlistIds));
+            $view->with('globalSettings', $siteSettings);
         });
     }
 }

@@ -11,24 +11,31 @@
 
     <section class="bg-cream-light text-charcoal-text py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            @php
-                $team = [
-                    ['name' => 'Aarav Mehra', 'role' => 'Founder & Chief Casting Director', 'city' => 'Mumbai', 'img' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80'],
-                    ['name' => 'Nandini Kapoor', 'role' => 'Head of Fashion & Model Division', 'city' => 'Mumbai / Delhi', 'img' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80'],
-                    ['name' => 'Vikramaditya Rao', 'role' => 'Executive Producer — TVCs & OTT', 'city' => 'Bangalore', 'img' => 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80'],
-                    ['name' => 'Simran Sethi', 'role' => 'Child Talent & Workshop Lead', 'city' => 'Mumbai', 'img' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80'],
-                ];
-            @endphp
-            @foreach($team as $member)
-                <div class="overflow-hidden rounded-2xl bg-white shadow-md border border-charcoal-text/10">
-                    <img src="{{ $member['img'] }}" alt="{{ $member['name'] }}" class="h-72 w-full object-cover object-top">
-                    <div class="p-5">
-                        <h3 class="font-serif text-xl font-semibold text-navy-primary">{{ $member['name'] }}</h3>
-                        <p class="mt-1 text-xs font-semibold text-gold-hover">{{ $member['role'] }}</p>
-                        <p class="mt-2 text-xs text-charcoal-text/60">{{ $member['city'] }}</p>
+            @forelse($members as $member)
+                <div class="overflow-hidden rounded-2xl bg-white shadow-md border border-charcoal-text/10 flex flex-col">
+                    <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="h-72 w-full object-cover object-top">
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-navy-primary">{{ $member->name }}</h3>
+                            <p class="mt-1 text-xs font-semibold text-gold-hover">{{ $member->designation }}</p>
+                            @if($member->city)
+                                <p class="mt-1.5 text-xs text-charcoal-text/60">{{ $member->city }}</p>
+                            @endif
+                            @if($member->bio)
+                                <p class="mt-3 text-xs text-charcoal-text/75 leading-relaxed">{{ $member->bio }}</p>
+                            @endif
+                        </div>
+                        @if($member->linkedin_url)
+                            <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener"
+                               class="mt-4 inline-block text-xs font-semibold text-navy-primary hover:text-gold-hover">
+                                LinkedIn Profile &rarr;
+                            </a>
+                        @endif
                     </div>
                 </div>
-            @endforeach
+            @empty
+                <p class="col-span-full text-center text-sm text-charcoal-text/65">Team profiles will appear here soon.</p>
+            @endforelse
         </div>
     </section>
 </x-layouts.app>

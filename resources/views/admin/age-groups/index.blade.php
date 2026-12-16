@@ -28,21 +28,37 @@
             <table class="min-w-full divide-y divide-gold-primary/15 text-sm">
                 <thead class="bg-navy-dark/70 text-left text-xs uppercase tracking-wider text-gold-primary">
                     <tr>
-                        <th class="px-5 py-3.5">Label</th>
-                        <th class="px-5 py-3.5">Min - Max</th>
-                        <th class="px-5 py-3.5">Child?</th>
-                        <th class="px-5 py-3.5">Active</th>
-                        <th class="px-5 py-3.5 text-right">Actions</th>
+                        <th class="px-4 py-3.5">Label</th>
+                        <th class="px-4 py-3.5">Min</th>
+                        <th class="px-4 py-3.5">Max</th>
+                        <th class="px-4 py-3.5">Child?</th>
+                        <th class="px-4 py-3.5">Active</th>
+                        <th class="px-4 py-3.5 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gold-primary/10">
                     @foreach($ageGroups as $group)
                         <tr>
-                            <td class="px-5 py-3 font-semibold text-cream-light">{{ $group->label }}</td>
-                            <td class="px-5 py-3 text-xs text-cream-light/75">{{ $group->min_age }} &ndash; {{ $group->max_age }} yrs</td>
-                            <td class="px-5 py-3 text-xs">{{ $group->is_child_group ? 'Yes' : 'No' }}</td>
-                            <td class="px-5 py-3 text-xs">{{ $group->is_active ? 'Active' : 'Hidden' }}</td>
-                            <td class="px-5 py-3 text-right text-xs">
+                            <td class="px-4 py-3">
+                                <form method="POST" action="{{ route('admin.age-groups.update', $group) }}" id="ag-{{ $group->id }}" class="contents">
+                                    @csrf @method('PUT')
+                                    <input type="text" name="label" value="{{ $group->label }}" class="input-luxury !w-24 !py-1.5 text-xs">
+                                </form>
+                            </td>
+                            <td class="px-4 py-3">
+                                <input form="ag-{{ $group->id }}" type="number" name="min_age" value="{{ $group->min_age }}" min="0" max="99" class="input-luxury !w-20 !py-1.5 text-xs">
+                            </td>
+                            <td class="px-4 py-3">
+                                <input form="ag-{{ $group->id }}" type="number" name="max_age" value="{{ $group->max_age }}" min="0" max="99" class="input-luxury !w-20 !py-1.5 text-xs">
+                            </td>
+                            <td class="px-4 py-3">
+                                <input form="ag-{{ $group->id }}" type="checkbox" name="is_child_group" value="1" @checked($group->is_child_group) class="rounded border-gold-primary/30 bg-navy-dark text-gold-primary">
+                            </td>
+                            <td class="px-4 py-3">
+                                <input form="ag-{{ $group->id }}" type="checkbox" name="is_active" value="1" @checked($group->is_active) class="rounded border-gold-primary/30 bg-navy-dark text-gold-primary">
+                            </td>
+                            <td class="px-4 py-3 text-right space-x-2 text-xs whitespace-nowrap">
+                                <button form="ag-{{ $group->id }}" type="submit" class="text-gold-primary hover:underline">Save</button>
                                 <form method="POST" action="{{ route('admin.age-groups.destroy', $group) }}" class="inline">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="text-red-400 hover:underline">Delete</button>

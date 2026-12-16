@@ -26,7 +26,7 @@
                         <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_phone'] ?? '+91 98200 12345' }}</p>
                     </div>
                     <div class="pt-4 border-t border-gold-primary/20">
-                        <p class="text-xs text-cream-light/70">Operating Hours: Mon &ndash; Sat, 10:00 AM &ndash; 7:30 PM IST</p>
+                        <p class="text-xs text-cream-light/70">Operating Hours: {{ $settings['operating_hours'] ?? 'Mon – Sat, 10:00 AM – 7:30 PM IST' }}</p>
                     </div>
                 </div>
             </div>

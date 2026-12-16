@@ -9,7 +9,7 @@
         </div>
     </section>
 
-    <section class="bg-cream-light text-charcoal-text py-16" x-data="{ activeTab: 'talent', openId: null }">
+    <section class="bg-cream-light text-charcoal-text py-16" x-data="{ activeTab: 'talent_models', openId: null }">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap justify-center gap-3 mb-10">
                 @foreach(\App\Models\Faq::CATEGORIES as $key => $label)
