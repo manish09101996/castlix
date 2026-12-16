@@ -53,8 +53,8 @@
     <!-- Sticky Luxury Dark Header -->
     <header class="sticky top-0 z-40 border-b border-gold-primary/15 bg-navy-primary/95 backdrop-blur-md">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex h-20 items-center justify-between gap-4">
-                <a href="{{ route('home') }}" class="shrink-0">
+            <div class="flex h-16 sm:h-20 items-center justify-between gap-2 sm:gap-4">
+                <a href="{{ route('home') }}" class="shrink-0 min-w-0">
                     <x-brand-logo />
                 </a>
 
@@ -168,8 +168,8 @@
                 </div>
 
                 <!-- Mobile Controls -->
-                <div class="flex lg:hidden items-center gap-3">
-                    <a href="{{ route('shortlist.index') }}" class="relative inline-flex items-center rounded-full border border-gold-primary/30 bg-navy-card p-2">
+                <div class="flex lg:hidden items-center gap-2 shrink-0">
+                    <a href="{{ route('shortlist.index') }}" class="relative inline-flex items-center rounded-full border border-gold-primary/30 bg-navy-card px-2.5 py-1.5">
                         <svg class="h-4 w-4 text-gold-primary" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                         </svg>
@@ -178,49 +178,94 @@
                             {{ $globalShortlistCount ?? 0 }}
                         </span>
                     </a>
-                    <button type="button" @click="mobileMenuOpen = !mobileMenuOpen"
-                            class="rounded-lg p-2 text-gold-primary hover:bg-navy-card focus:outline-none" aria-label="Toggle Menu">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    <button type="button" @click="mobileMenuOpen = true"
+                            class="rounded-lg border border-gold-primary/25 bg-navy-card p-2 text-gold-primary hover:border-gold-primary focus:outline-none"
+                            aria-label="Open Menu">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>
                 </div>
             </div>
         </div>
-
-        <!-- Mobile Menu Drawer -->
-        <div x-show="mobileMenuOpen" x-transition x-cloak class="lg:hidden border-t border-gold-primary/15 bg-navy-dark px-4 py-5 space-y-3">
-            <a href="{{ route('home') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Home</a>
-            <a href="{{ route('about') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">About Us</a>
-            <div class="space-y-1.5 pl-3 border-l border-gold-primary/30">
-                <p class="text-xs uppercase tracking-widest text-gold-primary">Explore Talent</p>
-                <a href="{{ route('talent.index') }}" class="block py-1 text-sm text-cream-light/85">All Talent</a>
-                <a href="{{ route('talent.male-actors') }}" class="block py-1 text-sm text-cream-light/85">Male Actors</a>
-                <a href="{{ route('talent.female-actors') }}" class="block py-1 text-sm text-cream-light/85">Female Actors</a>
-                <a href="{{ route('talent.models') }}" class="block py-1 text-sm text-cream-light/85">Models</a>
-                <a href="{{ route('talent.child-artists') }}" class="block py-1 text-sm text-cream-light/85">Child Artists</a>
-            </div>
-            <a href="{{ route('casting-calls.index') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Casting Calls</a>
-            <a href="{{ route('casting-directors') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">For Casting Directors</a>
-            <a href="{{ route('success-stories') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Our Work &amp; Success Stories</a>
-            <a href="{{ route('our-team') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Our Team</a>
-            <a href="{{ route('faqs') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">FAQs</a>
-            <a href="{{ route('contact') }}" class="block py-2 text-sm text-cream-light hover:text-gold-primary">Contact Us</a>
-            <div class="pt-3 border-t border-gold-primary/15 flex flex-wrap gap-3">
-                @auth
-                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="btn-outline-gold !text-xs">Dashboard</a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="btn-outline-gold !text-xs">Logout</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="btn-outline-gold !text-xs">Login</a>
-                    <a href="{{ route('register') }}" class="btn-gold !text-xs">Join CASTLIX</a>
-                @endauth
-            </div>
-        </div>
     </header>
+
+    <!-- Left-Side Slide-Over Mobile Navigation Drawer -->
+    <div x-show="mobileMenuOpen"
+         x-cloak
+         @keydown.escape.window="mobileMenuOpen = false"
+         class="fixed inset-0 z-50 lg:hidden flex">
+        <!-- Dark Backdrop -->
+        <div x-show="mobileMenuOpen"
+             x-transition:enter="transition ease-out duration-250"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="mobileMenuOpen = false"
+             class="fixed inset-0 bg-navy-dark/80 backdrop-blur-sm"></div>
+
+        <!-- Left Drawer Panel -->
+        <aside x-show="mobileMenuOpen"
+               x-transition:enter="transition ease-out duration-250 transform"
+               x-transition:enter-start="-translate-x-full"
+               x-transition:enter-end="translate-x-0"
+               x-transition:leave="transition ease-in duration-200 transform"
+               x-transition:leave-start="translate-x-0"
+               x-transition:leave-end="-translate-x-full"
+               class="relative z-10 flex w-80 max-w-[85vw] flex-col bg-navy-primary border-r border-gold-primary/25 shadow-2xl h-full overflow-y-auto">
+            <div class="flex h-16 items-center justify-between px-5 border-b border-gold-primary/15 shrink-0">
+                <a href="{{ route('home') }}" @click="mobileMenuOpen = false">
+                    <x-brand-logo size="sm" />
+                </a>
+                <button type="button" @click="mobileMenuOpen = false"
+                        class="rounded-lg p-1.5 text-cream-light/70 hover:text-gold-primary text-2xl leading-none"
+                        aria-label="Close Menu">&times;</button>
+            </div>
+
+            <nav class="flex-1 px-5 py-5 space-y-2 text-sm">
+                <a href="{{ route('home') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('home') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Home</a>
+                <a href="{{ route('about') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('about') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">About Us</a>
+
+                <div class="my-2 space-y-1 pl-3 border-l border-gold-primary/30">
+                    <p class="px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-primary">Explore Talent</p>
+                    <a href="{{ route('talent.index') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">All Talent Directory</a>
+                    <a href="{{ route('talent.male-actors') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Male Actors</a>
+                    <a href="{{ route('talent.female-actors') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Female Actors</a>
+                    <a href="{{ route('talent.models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">All Models</a>
+                    <a href="{{ route('talent.male-models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Male Models</a>
+                    <a href="{{ route('talent.female-models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Female Models</a>
+                    <a href="{{ route('talent.child-artists') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Child Artists</a>
+                </div>
+
+                <a href="{{ route('casting-calls.index') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('casting-calls.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Open Casting Calls</a>
+                <a href="{{ route('casting-directors') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('casting-directors') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">For Casting Directors</a>
+                <a href="{{ route('success-stories') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('success-stories') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Our Work &amp; Success Stories</a>
+                <a href="{{ route('our-team') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('our-team') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Our Team</a>
+                <a href="{{ route('faqs') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('faqs') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">FAQs</a>
+                <a href="{{ route('contact') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('contact') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Contact Us</a>
+            </nav>
+
+            <div class="border-t border-gold-primary/15 p-5 space-y-3 shrink-0">
+                <a href="{{ route('contact') }}" class="btn-gold w-full !text-xs">Enquire Now &rarr;</a>
+                <div class="flex flex-wrap gap-2">
+                    @auth
+                        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="btn-outline-gold flex-1 !text-xs">
+                            {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'Dashboard' }}
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}" class="flex-1">
+                            @csrf
+                            <button type="submit" class="btn-outline-gold w-full !text-xs">Logout</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="btn-outline-gold flex-1 !text-xs">Login</a>
+                        <a href="{{ route('register') }}" class="btn-outline-gold flex-1 !text-xs">Join CASTLIX</a>
+                    @endauth
+                </div>
+            </div>
+        </aside>
+    </div>
 
     <!-- Global Flash Notifications -->
     @if(session('success') || session('error'))
