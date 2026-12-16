@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StoreEnquiryRequest;
+use App\Mail\EnquiryReceivedMail;
+use App\Models\Enquiry;
+use App\Models\Faq;
+use App\Models\SiteSetting;
+use App\Models\SuccessStory;
+use App\Models\TalentProfile;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\View\View;
+
+class PageController extends Controller
+{
+    public function home(): View
+    {
+        $featuredTalents = TalentProfile::with('city')
+            ->published()
+            ->featured()
+            ->latest()
+            ->take(4)
+            ->get();
+
+        if ($featuredTalents->count() < 4) {
+            $featuredTalents = TalentProfile::with('city')
+                ->published()
+                ->latest()
+                ->take(4)
+                ->get();
+        }
+
+        $stories = SuccessStory::published()->latest()->take(4)->get();
+
+        return view('pages.home', compact('featuredTalents', 'stories'));
+    }
+
+    public function about(): View
+    {
+        return view('pages.about');
+    }
+
+    public function castingDirectors(): View
+    {
+        $talentCount = TalentProfile::published()->count();
+        return view('pages.casting-directors', compact('talentCount'));
+    }
+
+    public function ourTeam(): View
+    {
+        return view('pages.our-team');
+    }
+
+    public function successStories(): View
+    {
+        $stories = SuccessStory::published()->latest()->paginate(9);
+        return view('pages.success-stories', compact('stories'));
+    }
+
+    public function faqs(): View
+    {
+        $groupedFaqs = Faq::active()->get()->groupBy('category');
+        return view('pages.faqs', compact('groupedFaqs'));
+    }
+
+    public function contact(): View
+    {
+        $settings = SiteSetting::pluck('value', 'key');
+        return view('pages.contact', compact('settings'));
+    }
+
+    public function storeContact(StoreEnquiryRequest $request): RedirectResponse
+    {
+        $data = $request->validated();
+
+        $talentIds = null;
+        if (! empty($data['talent_profile_id'])) {
+            $talentIds = [(int) $data['talent_profile_id']];
+        }
+
+        $enquiry = Enquiry::create([
+            'user_id' => $request->user()?->id,
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'],
+            'enquiry_type' => $data['enquiry_type'],
+            'talent_profile_ids' => $talentIds,
+            'message' => $data['message'],
+            'status' => 'new',
+        ]);
+
+        try {
+            Mail::to(config('mail.admin_email'))->send(new EnquiryReceivedMail($enquiry));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return back()->with('success', 'Thank you! Your enquiry has been received by the CASTLIX casting desk.');
+    }
+
+    public function privacyPolicy(): View
+    {
+        return view('pages.privacy-policy');
+    }
+
+    public function terms(): View
+    {
+        return view('pages.terms');
+    }
+}

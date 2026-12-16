@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Providers;
+
+use App\Services\ShortlistService;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Paginator::useTailwind();
+
+        View::composer('*', function ($view) {
+            if (app()->runningInConsole() && ! app()->runningUnitTests()) {
+                return;
+            }
+
+            try {
+                $shortlistIds = app(ShortlistService::class)->getShortlistedIds();
+            } catch (\Throwable) {
+                $shortlistIds = [];
+            }
+
+            $view->with('globalShortlistIds', $shortlistIds);
+            $view->with('globalShortlistCount', count($shortlistIds));
+        });
+    }
+}
