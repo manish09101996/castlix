@@ -49,7 +49,7 @@ class CmsSeeder extends Seeder
             ['group' => 'services', 'key' => 'service_4_title', 'label' => 'Service 4 Title', 'type' => 'text', 'value' => 'Productions'],
             ['group' => 'services', 'key' => 'service_4_description', 'label' => 'Service 4 Description', 'type' => 'text', 'value' => 'End-to-end commercial & visual production.'],
             ['group' => 'services', 'key' => 'service_4_icon', 'label' => 'Service 4 Custom Icon/Image (Optional)', 'type' => 'image', 'value' => ''],
-            ['group' => 'services', 'key' => 'services_studio_image', 'label' => 'Studio Director Chair Image', 'type' => 'image', 'value' => 'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1000&q=80'],
+            ['group' => 'services', 'key' => 'services_studio_image', 'label' => 'Studio Director Chair Image', 'type' => 'image', 'value' => 'images/castlix-studio.jpg'],
             ['group' => 'services', 'key' => 'our_work_heading', 'label' => 'Our Work Heading', 'type' => 'text', 'value' => 'Our Work'],
             ['group' => 'services', 'key' => 'our_work_subtitle', 'label' => 'Our Work Subtitle', 'type' => 'textarea', 'value' => 'Campaigns, films and featured talent projects we’re proud of across India.'],
             ['group' => 'services', 'key' => 'join_cta_eyebrow', 'label' => 'Join CTA Eyebrow', 'type' => 'text', 'value' => 'Talent Onboarding'],

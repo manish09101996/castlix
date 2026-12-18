@@ -4,7 +4,10 @@
     $womenImage = SiteSetting::getImageUrl('discover_women_image', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85');
     $menImage = SiteSetting::getImageUrl('discover_men_image', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85');
     $kidsImage = SiteSetting::getImageUrl('discover_kids_image', 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85');
-    $studioImage = SiteSetting::getImageUrl('services_studio_image', 'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1000&q=80');
+    $rawStudioSetting = SiteSetting::getValue('services_studio_image');
+    $studioImage = ($rawStudioSetting && ! str_contains($rawStudioSetting, 'photo-1598899134739-24c46f58b8c0'))
+        ? SiteSetting::getImageUrl('services_studio_image', asset('images/castlix-studio.jpg'))
+        : asset('images/castlix-studio.jpg');
     $s = $settings ?? [];
 
     $heroTitleLine1 = $s['hero_title'] ?? 'Every Face Has a Story.';
@@ -325,89 +328,75 @@
     </section>
 
     <!-- 5. Studio & Why Choose Us (Warm Cream / Off-White 2-Column Row) -->
-    <section class="bg-cream-light text-charcoal-text py-14 lg:py-16 border-t border-gold-hover/15">
+    <section class="bg-cream-light text-charcoal-text py-12 lg:py-16 border-t border-gold-hover/15">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 lg:divide-x lg:divide-gold-hover/25 gap-10 lg:gap-0 items-center">
-                <!-- Column 1: Our Studio -->
-                <div class="lg:pr-10 flex flex-col sm:flex-row items-center gap-6">
-                    <div class="flex-1 text-center sm:text-left">
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text">
-                            Our Studio
-                        </h2>
-                        <p class="mt-2.5 text-sm text-charcoal-text/75 leading-relaxed">
-                            State-of-the-art studio for portfolios, auditions and productions.
-                        </p>
-                        <div class="mt-5">
-                            <a href="{{ route('about') }}" class="btn-gold !px-5 !py-2.5 !text-xs">
-                                <span>Know More</span>
-                                <span>&rarr;</span>
-                            </a>
+            <div class="rounded-3xl border border-gold-hover/25 bg-[#FAF7F2] p-6 sm:p-8 lg:p-10 shadow-[0_14px_40px_rgba(18,22,31,0.06)]">
+                <div class="grid grid-cols-1 lg:grid-cols-2 lg:divide-x lg:divide-gold-hover/25 gap-8 lg:gap-0 items-center">
+                    <!-- Column 1: Our Studio -->
+                    <div class="lg:pr-10 flex flex-col sm:flex-row items-center gap-6">
+                        <div class="sm:w-[45%] text-center sm:text-left">
+                            <span class="block w-10 h-0.5 bg-gold-hover mb-3 mx-auto sm:mx-0"></span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text tracking-tight">
+                                Our Studio
+                            </h2>
+                            <p class="mt-2.5 text-sm text-charcoal-text/75 leading-relaxed">
+                                State-of-the-art studio for portfolios, auditions and productions.
+                            </p>
+                            <div class="mt-5">
+                                <a href="{{ route('about') }}"
+                                   class="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-6 py-2.5 text-xs font-semibold text-navy-dark shadow-[0_6px_18px_rgba(201,163,99,0.35)] hover:brightness-95 transition duration-200">
+                                    <span>Know More</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="w-full sm:w-[55%]">
+                            <div class="group relative overflow-hidden rounded-2xl border border-gold-hover/30 shadow-[0_12px_30px_rgba(18,22,31,0.12)] aspect-[16/10]">
+                                <img src="{{ $studioImage }}"
+                                     alt="CASTLIX Production Studio"
+                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-dark/30 via-transparent to-transparent"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="w-full sm:w-56 md:w-64 shrink-0">
-                        <div class="overflow-hidden rounded-2xl border border-gold-hover/30 shadow-lg aspect-[4/3]">
-                            <img src="{{ $studioImage }}"
-                                 alt="CASTLIX Production Studio"
-                                 class="h-full w-full object-cover">
+                    <!-- Column 2: Why Choose CASTLIX? -->
+                    <div class="lg:pl-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex-1 w-full">
+                            <span class="block w-10 h-0.5 bg-gold-hover mb-3 mx-auto sm:mx-0"></span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text tracking-tight text-center sm:text-left">
+                                Why Choose CASTLIX?
+                            </h2>
+
+                            @php
+                                $whyChoosePoints = [
+                                    'Professional & Trusted Platform',
+                                    'Equal Focus on Talent & Brands',
+                                    'Secure & Transparent Process',
+                                    'Premium Production Support',
+                                ];
+                            @endphp
+
+                            <ul class="mt-4 space-y-2.5 max-w-sm mx-auto sm:mx-0">
+                                @foreach($whyChoosePoints as $point)
+                                    <li class="flex items-center gap-3 text-sm font-medium text-charcoal-text/85">
+                                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-primary/25 text-gold-hover">
+                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                            </svg>
+                                        </span>
+                                        <span>{{ $point }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Column 2: Why Choose CASTLIX? -->
-                <div class="lg:pl-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div class="flex-1 w-full">
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text text-center sm:text-left">
-                            Why Choose CASTLIX?
-                        </h2>
-
-                        @php
-                            $whyChoosePoints = [
-                                'Professional & Trusted Platform',
-                                'Equal Focus on Talent & Brands',
-                                'Secure & Transparent Process',
-                                'Premium Production Support',
-                            ];
-                        @endphp
-
-                        <ul class="mt-4 space-y-2.5 max-w-sm mx-auto sm:mx-0">
-                            @foreach($whyChoosePoints as $point)
-                                <li class="flex items-center gap-2.5 text-sm font-medium text-charcoal-text/85">
-                                    <svg class="h-4 w-4 shrink-0 text-gold-hover" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    <span>{{ $point }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-
-                    <!-- Gold Star Trophy Graphic -->
-                    <div class="shrink-0 flex items-center justify-center">
-                        <div class="relative flex h-36 w-36 items-center justify-center">
-                            <div class="absolute inset-2 rounded-full bg-gold-primary/20 blur-xl pointer-events-none"></div>
-                            <svg class="relative h-32 w-32 drop-shadow-[0_10px_18px_rgba(18,22,31,0.22)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="castlixTrophyGold" x1="20" y1="10" x2="100" y2="95" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#F6E3BA" />
-                                        <stop offset="45%" stop-color="#DFBE88" />
-                                        <stop offset="100%" stop-color="#A87E3B" />
-                                    </linearGradient>
-                                    <linearGradient id="castlixTrophyShadow" x1="60" y1="14" x2="60" y2="82" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FFF2D6" />
-                                        <stop offset="100%" stop-color="#B98E4A" />
-                                    </linearGradient>
-                                </defs>
-                                <!-- Star Body -->
-                                <path d="M60 12L71.2 38.4L99.8 40.9L78.1 59.7L84.6 87.7L60 72.8L35.4 87.7L41.9 59.7L20.2 40.9L48.8 38.4L60 12Z" fill="url(#castlixTrophyGold)" stroke="#9C7332" stroke-width="1.5" stroke-linejoin="round" />
-                                <path d="M60 12V72.8L35.4 87.7L41.9 59.7L20.2 40.9L48.8 38.4L60 12Z" fill="url(#castlixTrophyShadow)" fill-opacity="0.35" />
-                                <!-- Stem -->
-                                <rect x="55" y="75" width="10" height="15" rx="2" fill="url(#castlixTrophyGold)" />
-                                <!-- Pedestal Base -->
-                                <path d="M36 92C36 90.3431 37.3431 89 39 89H81C82.6569 89 84 90.3431 84 92V96H36V92Z" fill="#1C2230" />
-                                <path d="M30 96H90C91.6569 96 93 97.3431 93 99V106C93 107.657 91.6569 109 90 109H30C28.3431 109 27 107.657 27 106V99C27 97.3431 28.3431 96 30 96Z" fill="#0B111E" stroke="#DFBE88" stroke-width="1.2" />
-                                <rect x="44" y="100" width="32" height="4" rx="1.5" fill="url(#castlixTrophyGold)" />
-                            </svg>
+                        <!-- 3D Brushed-Gold Star Trophy -->
+                        <div class="shrink-0 flex items-center justify-center">
+                            <img src="{{ asset('images/castlix-trophy.jpg') }}"
+                                 alt="CASTLIX Excellence Star Trophy"
+                                 class="h-36 w-36 sm:h-44 sm:w-44 object-contain mix-blend-multiply select-none">
                         </div>
                     </div>
                 </div>
