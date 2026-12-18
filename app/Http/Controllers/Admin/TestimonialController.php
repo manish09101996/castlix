@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
+use Database\Seeders\TestimonialSeeder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -13,17 +16,20 @@ class TestimonialController extends Controller
 {
     public function index(): View
     {
+        $this->ensureTableExists();
         $testimonials = Testimonial::orderBy('sort_order')->orderBy('id')->get();
         return view('admin.testimonials.index', compact('testimonials'));
     }
 
     public function create(): View
     {
+        $this->ensureTableExists();
         return view('admin.testimonials.create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        $this->ensureTableExists();
         $data = $request->validate([
             'client_name' => ['required', 'string', 'max:120'],
             'role_company' => ['nullable', 'string', 'max:150'],
@@ -104,6 +110,20 @@ class TestimonialController extends Controller
         $testimonial->delete();
 
         return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial deleted.');
+    }
+
+    private function ensureTableExists(): void
+    {
+        if (! Schema::hasTable('testimonials')) {
+            Artisan::call('migrate', [
+                '--path' => 'database/migrations/2026_01_01_000012_create_testimonials_table.php',
+                '--force' => true,
+            ]);
+
+            if (Testimonial::count() === 0) {
+                (new TestimonialSeeder())->run();
+            }
+        }
     }
 
     private function deleteLocalPhoto(?string $photo): void
