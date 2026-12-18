@@ -11,8 +11,10 @@ use App\Models\SiteSetting;
 use App\Models\SuccessStory;
 use App\Models\TalentProfile;
 use App\Models\TeamMember;
+use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -23,21 +25,35 @@ class PageController extends Controller
             ->published()
             ->featured()
             ->latest()
-            ->take(4)
+            ->take(5)
             ->get();
 
-        if ($featuredTalents->count() < 4) {
-            $featuredTalents = TalentProfile::with('city')
+        if ($featuredTalents->count() < 5) {
+            $additionalTalents = TalentProfile::with('city')
                 ->published()
+                ->whereNotIn('id', $featuredTalents->pluck('id'))
                 ->latest()
-                ->take(4)
+                ->take(5 - $featuredTalents->count())
                 ->get();
+
+            $featuredTalents = $featuredTalents->concat($additionalTalents);
         }
 
         $stories = SuccessStory::published()->latest()->take(4)->get();
         $settings = SiteSetting::allSettings();
 
-        return view('pages.home', compact('featuredTalents', 'stories', 'settings'));
+        $testimonials = collect();
+        $hasTestimonialsInDb = false;
+        try {
+            if (Schema::hasTable('testimonials')) {
+                $hasTestimonialsInDb = Testimonial::count() > 0;
+                $testimonials = Testimonial::active()->get();
+            }
+        } catch (\Throwable) {
+            $testimonials = collect();
+        }
+
+        return view('pages.home', compact('featuredTalents', 'stories', 'settings', 'testimonials', 'hasTestimonialsInDb'));
     }
 
     public function about(): View

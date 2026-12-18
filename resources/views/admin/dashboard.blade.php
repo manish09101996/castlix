@@ -38,6 +38,7 @@
             <a href="{{ route('admin.settings.index') }}" class="btn-gold !px-4 !py-2 !text-xs">Edit Homepage &amp; Settings</a>
             <a href="{{ route('admin.pages.index') }}" class="btn-outline-gold !px-4 !py-2 !text-xs">Pages CMS</a>
             <a href="{{ route('admin.team.index') }}" class="btn-outline-gold !px-4 !py-2 !text-xs">Our Team</a>
+            <a href="{{ route('admin.testimonials.index') }}" class="btn-outline-gold !px-4 !py-2 !text-xs">Testimonials</a>
             <a href="{{ route('admin.faqs.index') }}" class="btn-outline-gold !px-4 !py-2 !text-xs">FAQs</a>
         </div>
     </div>

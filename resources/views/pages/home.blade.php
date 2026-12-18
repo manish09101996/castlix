@@ -6,47 +6,121 @@
     $kidsImage = SiteSetting::getImageUrl('discover_kids_image', 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85');
     $studioImage = SiteSetting::getImageUrl('services_studio_image', 'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=1000&q=80');
     $s = $settings ?? [];
+
+    $heroTitleLine1 = $s['hero_title'] ?? 'Every Face Has a Story.';
+    $heroTitleLine2 = $s['hero_title_highlight'] ?? 'Every Talent Has a Future.';
+    $heroTagline = $s['hero_tagline'] ?? 'Where Talent Meets Opportunity.';
+
+    $highlightWord = static function (string $text, string $word): string {
+        $escaped = e($text);
+        $escapedWord = preg_quote(e($word), '/');
+
+        return preg_replace(
+            '/\b(' . $escapedWord . ')\b/',
+            '<span class="italic text-gold-primary">$1</span>',
+            $escaped,
+            1
+        ) ?? $escaped;
+    };
+
+    $sliderTestimonials = $testimonials ?? collect();
+    if ($sliderTestimonials->isEmpty() && empty($hasTestimonialsInDb)) {
+        $sliderTestimonials = collect([
+            (object) [
+                'client_name' => 'Leading Advertising Agency',
+                'role_company' => null,
+                'quote' => 'CASTLIX made our casting process seamless and professional.',
+                'photo_url' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',
+            ],
+        ]);
+    }
 @endphp
 
 <x-layouts.app>
     <!-- 1. Cinematic Dark Hero -->
-    <section class="relative overflow-hidden bg-navy-dark bg-navy-radial">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-24">
-            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
-                <div class="lg:col-span-6 space-y-6 z-10">
-                    <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">
-                        {{ $s['hero_eyebrow'] ?? 'CASTING • CREATIVITY • PRODUCTION' }}
-                    </p>
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-[1.12] text-cream-light">
-                        {{ $s['hero_title'] ?? 'Every Face Has a Story.' }}<br>
-                        <span class="italic text-gold-primary">{{ $s['hero_title_highlight'] ?? 'Every Talent Has a Future.' }}</span>
+    <section class="relative overflow-hidden bg-[#06080E]">
+        <!-- Subtle warm gold ambient glow behind right typography -->
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(223,190,136,0.13),transparent_55%)]"></div>
+
+        <!-- Desktop Left Studio Portrait blending smoothly into dark background on the right -->
+        <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[52%] xl:w-[50%]">
+            <img src="{{ $heroImage }}"
+                 alt="CASTLIX Luxury Studio Portrait"
+                 class="h-full w-full object-cover object-[center_20%]">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#06080E]/15 via-[#06080E]/60 via-65% to-[#06080E]"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-transparent to-[#06080E]/35"></div>
+        </div>
+
+        <!-- Mobile / Tablet Portrait -->
+        <div class="relative h-72 sm:h-96 w-full overflow-hidden lg:hidden">
+            <img src="{{ $heroImage }}"
+                 alt="CASTLIX Luxury Studio Portrait"
+                 class="h-full w-full object-cover object-top">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-[#06080E]/30 to-transparent"></div>
+        </div>
+
+        <!-- Right Side Typography & Glassmorphic Action Cards -->
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 pt-4 sm:pb-14 lg:py-20">
+            <div class="lg:ml-auto lg:w-[62%] xl:w-[58%]">
+                <div class="text-center">
+                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-[3.35rem] font-normal leading-[1.14] tracking-tight text-white">
+                        <span class="block">{!! $highlightWord($heroTitleLine1, 'Face') !!}</span>
+                        <span class="block mt-1">{!! $highlightWord($heroTitleLine2, 'Future') !!}</span>
                     </h1>
-                    <p class="max-w-lg text-base sm:text-lg text-cream-light/75 leading-relaxed">
-                        {{ $s['hero_subtitle'] ?? 'Discover talent. Create possibilities. Produce extraordinary work across feature films, OTT originals, luxury fashion campaigns, and commercials.' }}
+                    <p class="mt-3 sm:mt-4 font-serif italic text-lg sm:text-2xl text-gold-primary tracking-wide">
+                        {{ $heroTagline }}
                     </p>
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="{{ $s['hero_primary_btn_link'] ?? route('talent.index') }}" class="btn-gold">
-                            <span>{{ $s['hero_primary_btn_text'] ?? 'Explore Talent' }}</span>
-                            <span>&rarr;</span>
-                        </a>
-                        <a href="{{ $s['hero_secondary_btn_link'] ?? route('success-stories') }}" class="btn-outline-gold">
-                            <span>{{ $s['hero_secondary_btn_text'] ?? 'Our Work' }}</span>
-                            <span class="text-xs">&#9654;</span>
-                        </a>
-                    </div>
                 </div>
 
-                <!-- High-fashion Studio Portrait -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative mx-auto max-w-lg overflow-hidden rounded-3xl border border-gold-primary/20 shadow-2xl">
-                        <div class="absolute -inset-6 bg-gold-primary/15 blur-3xl rounded-full pointer-events-none"></div>
-                        <img src="{{ $heroImage }}"
-                             alt="CASTLIX Luxury Studio Portrait"
-                             class="relative h-[440px] sm:h-[500px] w-full object-cover object-top">
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-cream-light/85">
-                            <span class="uppercase tracking-[0.2em] text-gold-primary font-semibold">Your talent. Our spotlight.</span>
-                            <span class="rounded-full border border-gold-primary/40 bg-navy-dark/70 px-3 py-1">Mumbai &bull; Pan-India</span>
+                <!-- 2 Side-by-Side Glassmorphic Cards -->
+                <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Card 1: For Talent -->
+                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/75 backdrop-blur-md p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-4">
+                        <div class="shrink-0 text-gold-primary">
+                            <!-- Gold User-with-Star Outline Icon -->
+                            <svg class="h-11 w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
+                                <circle cx="9.5" cy="7" r="3.25" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.25 19.5c0-3.1 2.8-5.25 6.25-5.25 1.15 0 2.22.25 3.12.68" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 12.25l1.05 2.15 2.38.34-1.72 1.67.41 2.37-2.12-1.12-2.12 1.12.41-2.37-1.72-1.67 2.38-.34 1.05-2.15z" />
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="font-serif text-lg sm:text-xl font-semibold text-white">For Talent</h2>
+                            <p class="mt-1 text-xs text-cream-light/75 leading-relaxed">
+                                Create your profile, book a portfolio and explore opportunities.
+                            </p>
+                            <div class="mt-4">
+                                <a href="{{ route('register') }}"
+                                   class="inline-flex items-center gap-1.5 rounded-full bg-gold-primary px-4 py-2 text-xs font-semibold text-navy-dark shadow-md transition hover:bg-gold-hover">
+                                    <span>Join CASTLIX</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: For Brands & Casting -->
+                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/75 backdrop-blur-md p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-4">
+                        <div class="shrink-0 text-gold-primary">
+                            <!-- Gold Clapperboard Outline Icon -->
+                            <svg class="h-11 w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8.5A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5V10z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l15.4-4.1a1 1 0 011.22.71l.58 2.15L4 10l-.5-1.5z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7.3l2 1.9M13 6l2 1.9" />
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="font-serif text-lg sm:text-xl font-semibold text-white">For Brands &amp; Casting</h2>
+                            <p class="mt-1 text-xs text-cream-light/75 leading-relaxed">
+                                Discover artists, post casting requirements and plan productions.
+                            </p>
+                            <div class="mt-4">
+                                <a href="{{ route('contact') }}"
+                                   class="inline-flex items-center gap-1.5 rounded-full bg-gold-primary px-4 py-2 text-xs font-semibold text-navy-dark shadow-md transition hover:bg-gold-hover">
+                                    <span>Work With Us</span>
+                                    <span>&rarr;</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -54,7 +128,78 @@
         </div>
     </section>
 
-    <!-- 2. Light Cream Section: Discover Our Talent -->
+    <!-- 2. Section Below Hero: "Our Services" Strip -->
+    <section class="bg-[#111622] border-y border-gold-primary/25">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-9">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-7 lg:gap-8">
+                <!-- Left Side Block -->
+                <div class="lg:w-64 xl:w-72 shrink-0 text-center lg:text-left">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-gold-primary">
+                        {{ $s['services_heading'] ?? 'Our Services' }}
+                    </h2>
+                    <p class="mt-1.5 text-xs sm:text-sm text-cream-light/70 leading-relaxed">
+                        Comprehensive solutions for talent and brands
+                    </p>
+                </div>
+
+                @php
+                    $serviceStripItems = [
+                        ['label' => 'Portfolio Packages', 'route' => route('contact'), 'icon' => 'camera'],
+                        ['label' => 'Digital Casting', 'route' => route('casting-directors'), 'icon' => 'clapper'],
+                        ['label' => 'Talent Discovery', 'route' => route('talent.index'), 'icon' => 'users'],
+                        ['label' => 'Production Services', 'route' => route('success-stories'), 'icon' => 'play'],
+                        ['label' => 'Casting Calls', 'route' => route('casting-calls.index'), 'icon' => 'star'],
+                        ['label' => 'Brand Partnerships', 'route' => route('contact'), 'icon' => 'handshake'],
+                    ];
+                @endphp
+
+                <!-- Right Side 6-Item Grid -->
+                <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-gold-primary/20">
+                    @foreach($serviceStripItems as $svc)
+                        <a href="{{ $svc['route'] }}"
+                           class="group flex flex-col items-center justify-start px-3 py-1 text-center transition">
+                            <span class="flex h-12 w-12 items-center justify-center rounded-full border border-gold-primary/60 bg-[#080B13] text-gold-primary shadow-[0_0_16px_rgba(223,190,136,0.12)] group-hover:border-gold-primary group-hover:bg-gold-primary/15 transition duration-200">
+                                @if($svc['icon'] === 'camera')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                        <circle cx="12" cy="13" r="3"/>
+                                    </svg>
+                                @elseif($svc['icon'] === 'clapper')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 18v-8z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l15.4-4.1a1 1 0 011.22.71l.58 2.15L4 10l-.5-1.5z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7.3l2 1.9M13 6l2 1.9" />
+                                    </svg>
+                                @elseif($svc['icon'] === 'users')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                    </svg>
+                                @elseif($svc['icon'] === 'play')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 9.5l5 2.5-5 2.5V9.5z"/>
+                                    </svg>
+                                @elseif($svc['icon'] === 'star')
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/>
+                                    </svg>
+                                @else
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7l3 3-5 5-3-3m5-5l-2.5-1.5a2 2 0 00-2.4.3L8.5 9.5a2 2 0 000 2.8l1.2 1.2m6.3-6.5L18.5 5m-13 5L3 12.5 8 17.5l2.5-2.5m-5-5l2.5-2.5a2 2 0 012.8 0l1.2 1.2"/>
+                                    </svg>
+                                @endif
+                            </span>
+                            <span class="mt-2.5 text-xs font-medium text-cream-light/90 group-hover:text-gold-primary transition leading-snug">
+                                {{ $svc['label'] }}
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Light Cream Section: Discover Our Talent -->
     <section class="bg-cream-light text-charcoal-text py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto">
@@ -110,135 +255,66 @@
         </div>
     </section>
 
-    <!-- 3. Dark Navy Section: Our Services -->
-    <section class="bg-navy-primary py-16 lg:py-20 border-y border-gold-primary/15">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7">
-                    <div class="text-center lg:text-left">
-                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream-light">
-                            {{ $s['services_heading'] ?? 'Our Services' }}
-                        </h2>
-                        <p class="mt-2 text-sm text-cream-light/70">
-                            {{ $s['services_subtitle'] ?? 'From casting to production – we bring your vision to life.' }}
-                        </p>
-                    </div>
+    <!-- 4. Featured Talent & Casting Calls Band (Dark Charcoal / Matte Black) -->
+    <section class="relative overflow-hidden bg-[#0D0F10] border-y border-gold-primary/25 py-12 lg:py-14">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(223,190,136,0.08),transparent_45%),radial-gradient(circle_at_88%_50%,rgba(223,190,136,0.09),transparent_45%)]"></div>
 
-                    @php
-                        $services = [
-                            ['route' => 'casting-calls.index', 'num' => 1, 'defaultTitle' => 'Casting (Kids & Adults)'],
-                            ['route' => 'talent.models', 'num' => 2, 'defaultTitle' => 'Model Portfolios'],
-                            ['route' => 'casting-directors', 'num' => 3, 'defaultTitle' => 'Digital Casting'],
-                            ['route' => 'success-stories', 'num' => 4, 'defaultTitle' => 'Productions'],
-                        ];
-                    @endphp
-
-                    <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-gold-primary/20 rounded-2xl border border-gold-primary/15 bg-navy-card/40">
-                        @foreach($services as $svc)
-                            @php
-                                $iconUrl = SiteSetting::getImageUrl("service_{$svc['num']}_icon");
-                                $title = $s["service_{$svc['num']}_title"] ?? $svc['defaultTitle'];
-                                $desc = $s["service_{$svc['num']}_description"] ?? '';
-                            @endphp
-                            <a href="{{ route($svc['route']) }}" class="p-6 text-center hover:bg-navy-card transition group">
-                                @if($iconUrl)
-                                    <img src="{{ $iconUrl }}" alt="{{ $title }}" class="mx-auto h-9 w-9 object-contain">
-                                @elseif($svc['num'] === 1)
-                                    <svg class="mx-auto h-9 w-9 text-gold-primary" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l2-3h14l2 3M3 8v11a2 2 0 002 2h14a2 2 0 002-2V8M3 8h18M9 12v4m6-4v4"/>
-                                    </svg>
-                                @elseif($svc['num'] === 2)
-                                    <svg class="mx-auto h-9 w-9 text-gold-primary" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-                                        <circle cx="12" cy="13" r="3"/>
-                                    </svg>
-                                @elseif($svc['num'] === 3)
-                                    <svg class="mx-auto h-9 w-9 text-gold-primary" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                                        <rect x="2" y="4" width="20" height="14" rx="2"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9zM8 21h8"/>
-                                    </svg>
-                                @else
-                                    <svg class="mx-auto h-9 w-9 text-gold-primary" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="9"/>
-                                        <circle cx="12" cy="9" r="1.5"/>
-                                        <circle cx="9" cy="13" r="1.5"/>
-                                        <circle cx="15" cy="13" r="1.5"/>
-                                    </svg>
-                                @endif
-                                <p class="mt-4 text-xs font-medium text-cream-light group-hover:text-gold-primary">{{ $title }}</p>
-                                @if($desc)
-                                    <p class="mt-1.5 text-[11px] text-cream-light/55 leading-snug">{{ $desc }}</p>
-                                @endif
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-
-                <!-- Director's Chair Studio Photo -->
-                <div class="lg:col-span-5">
-                    <div class="relative overflow-hidden rounded-2xl border border-gold-primary/25 shadow-2xl">
-                        <img src="{{ $studioImage }}"
-                             alt="CASTLIX Production Studio"
-                             class="h-64 sm:h-72 w-full object-cover brightness-75">
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/25 to-transparent"></div>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-                            <div class="rounded-lg border border-gold-primary/60 bg-navy-dark/80 px-6 py-3 backdrop-blur-sm">
-                                <span class="font-serif text-xl tracking-[0.22em] text-gold-primary font-semibold">CASTLIX</span>
-                                <p class="text-[10px] uppercase tracking-[0.25em] text-cream-light/80 mt-0.5">Studio &amp; Production House</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Light Cream Split Section: Our Work + Artist Showcase + Join CASTLIX -->
-    <section class="bg-cream-light text-charcoal-text py-16 lg:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <div class="lg:col-span-3 flex flex-col justify-center">
-                    <h2 class="font-serif text-3xl font-semibold text-charcoal-text">{{ $s['our_work_heading'] ?? 'Our Work' }}</h2>
-                    <p class="mt-3 text-sm text-charcoal-text/75 leading-relaxed">
-                        {{ $s['our_work_subtitle'] ?? 'Campaigns, films and featured talent projects we’re proud of across India.' }}
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+                <!-- Left Column: Featured Talent -->
+                <div class="lg:col-span-3 text-center lg:text-left">
+                    <h2 class="font-serif text-3xl font-bold text-white leading-tight">
+                        Featured Talent
+                    </h2>
+                    <p class="mt-2.5 text-xs sm:text-sm text-cream-light/70 leading-relaxed">
+                        Discover exceptional talent from our growing community.
                     </p>
                     <div class="mt-5">
-                        <a href="{{ route('success-stories') }}"
-                           class="inline-flex items-center gap-2 text-sm font-semibold text-charcoal-text hover:text-gold-hover transition">
-                            <span>View Portfolio</span>
+                        <a href="{{ route('talent.index') }}" class="btn-outline-gold !px-5 !py-2 !text-xs">
+                            <span>Explore Talent</span>
                             <span>&rarr;</span>
                         </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    @foreach($featuredTalents as $talent)
+                <!-- Center Grid: 5 Rounded-Square Portrait Cards -->
+                <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-3.5">
+                    @foreach($featuredTalents->take(5) as $talent)
                         <a href="{{ route('talent.show', $talent->slug) }}"
-                           class="group relative overflow-hidden rounded-xl bg-navy-card shadow-md aspect-[3/4]">
+                           class="group relative overflow-hidden rounded-xl border border-gold-primary/20 hover:border-gold-primary/75 bg-navy-card shadow-lg aspect-square transition duration-300">
                             <img src="{{ $talent->cover_photo_url }}"
                                  alt="{{ $talent->full_name }}"
                                  class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-transparent to-transparent"></div>
-                            <div class="absolute bottom-2.5 left-2.5 right-2.5">
-                                <p class="font-serif text-xs font-semibold text-cream-light truncate">{{ $talent->full_name }}</p>
-                                <p class="text-[10px] text-gold-primary truncate">{{ $talent->category_label }}</p>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#07090E]/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-2 left-2.5 right-2.5">
+                                <p class="font-serif text-[11px] font-semibold text-cream-light truncate">{{ $talent->full_name }}</p>
+                                <p class="text-[9px] text-gold-primary truncate">{{ $talent->category_label }}</p>
                             </div>
                         </a>
                     @endforeach
                 </div>
 
-                <div class="lg:col-span-3 flex">
-                    <div class="w-full rounded-2xl bg-gradient-to-br from-[#E6C996] via-gold-primary to-gold-hover p-7 flex flex-col justify-between text-charcoal-text shadow-xl">
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-navy-dark/70">{{ $s['join_cta_eyebrow'] ?? 'Talent Onboarding' }}</p>
-                            <h3 class="mt-2 font-serif text-2xl font-semibold text-navy-dark">{{ $s['join_cta_title'] ?? 'Join CASTLIX' }}</h3>
-                            <p class="mt-2 text-xs font-medium text-navy-dark/80 leading-relaxed">
-                                {{ $s['join_cta_subtitle'] ?? 'For Models, Actors, Child Artists & Fresh Faces ready for the spotlight.' }}
-                            </p>
-                        </div>
-                        <div class="mt-6">
-                            <a href="{{ route('register') }}" class="btn-navy w-full !text-xs">
-                                <span>{{ $s['join_cta_btn_text'] ?? 'Register Now' }}</span>
+                <!-- Right Column: Casting Calls + Subtle Film Clapperboard Accent -->
+                <div class="lg:col-span-3 relative overflow-hidden text-center lg:text-left lg:pl-2 py-2">
+                    <!-- Subtle Film Clapperboard Accent on Far Right Edge -->
+                    <div class="pointer-events-none hidden sm:block absolute -right-4 top-1/2 -translate-y-1/2 rotate-6 opacity-25 text-gold-primary" aria-hidden="true">
+                        <svg class="h-28 w-28" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8.5A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5V10z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l15.4-4.1a1 1 0 011.22.71l.58 2.15L4 10l-.5-1.5z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7.3l2 1.9M13 6l2 1.9M7.5 14h9M7.5 17h5" />
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10">
+                        <h2 class="font-serif italic text-3xl font-semibold text-gold-primary leading-tight">
+                            Casting Calls
+                        </h2>
+                        <p class="mt-2.5 text-xs sm:text-sm text-cream-light/70 leading-relaxed max-w-xs mx-auto lg:mx-0">
+                            Exciting opportunities for fresh talent.
+                        </p>
+                        <div class="mt-5">
+                            <a href="{{ route('casting-calls.index') }}" class="btn-outline-gold !px-5 !py-2 !text-xs">
+                                <span>View Casting Calls</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -247,4 +323,189 @@
             </div>
         </div>
     </section>
+
+    <!-- 5. Studio & Why Choose Us (Warm Cream / Off-White 2-Column Row) -->
+    <section class="bg-cream-light text-charcoal-text py-14 lg:py-16 border-t border-gold-hover/15">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 lg:divide-x lg:divide-gold-hover/25 gap-10 lg:gap-0 items-center">
+                <!-- Column 1: Our Studio -->
+                <div class="lg:pr-10 flex flex-col sm:flex-row items-center gap-6">
+                    <div class="flex-1 text-center sm:text-left">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text">
+                            Our Studio
+                        </h2>
+                        <p class="mt-2.5 text-sm text-charcoal-text/75 leading-relaxed">
+                            State-of-the-art studio for portfolios, auditions and productions.
+                        </p>
+                        <div class="mt-5">
+                            <a href="{{ route('about') }}" class="btn-gold !px-5 !py-2.5 !text-xs">
+                                <span>Know More</span>
+                                <span>&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="w-full sm:w-56 md:w-64 shrink-0">
+                        <div class="overflow-hidden rounded-2xl border border-gold-hover/30 shadow-lg aspect-[4/3]">
+                            <img src="{{ $studioImage }}"
+                                 alt="CASTLIX Production Studio"
+                                 class="h-full w-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Why Choose CASTLIX? -->
+                <div class="lg:pl-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div class="flex-1 w-full">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal-text text-center sm:text-left">
+                            Why Choose CASTLIX?
+                        </h2>
+
+                        @php
+                            $whyChoosePoints = [
+                                'Professional & Trusted Platform',
+                                'Equal Focus on Talent & Brands',
+                                'Secure & Transparent Process',
+                                'Premium Production Support',
+                            ];
+                        @endphp
+
+                        <ul class="mt-4 space-y-2.5 max-w-sm mx-auto sm:mx-0">
+                            @foreach($whyChoosePoints as $point)
+                                <li class="flex items-center gap-2.5 text-sm font-medium text-charcoal-text/85">
+                                    <svg class="h-4 w-4 shrink-0 text-gold-hover" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <span>{{ $point }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+
+                    <!-- Gold Star Trophy Graphic -->
+                    <div class="shrink-0 flex items-center justify-center">
+                        <div class="relative flex h-36 w-36 items-center justify-center">
+                            <div class="absolute inset-2 rounded-full bg-gold-primary/20 blur-xl pointer-events-none"></div>
+                            <svg class="relative h-32 w-32 drop-shadow-[0_10px_18px_rgba(18,22,31,0.22)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="castlixTrophyGold" x1="20" y1="10" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F6E3BA" />
+                                        <stop offset="45%" stop-color="#DFBE88" />
+                                        <stop offset="100%" stop-color="#A87E3B" />
+                                    </linearGradient>
+                                    <linearGradient id="castlixTrophyShadow" x1="60" y1="14" x2="60" y2="82" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FFF2D6" />
+                                        <stop offset="100%" stop-color="#B98E4A" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Star Body -->
+                                <path d="M60 12L71.2 38.4L99.8 40.9L78.1 59.7L84.6 87.7L60 72.8L35.4 87.7L41.9 59.7L20.2 40.9L48.8 38.4L60 12Z" fill="url(#castlixTrophyGold)" stroke="#9C7332" stroke-width="1.5" stroke-linejoin="round" />
+                                <path d="M60 12V72.8L35.4 87.7L41.9 59.7L20.2 40.9L48.8 38.4L60 12Z" fill="url(#castlixTrophyShadow)" fill-opacity="0.35" />
+                                <!-- Stem -->
+                                <rect x="55" y="75" width="10" height="15" rx="2" fill="url(#castlixTrophyGold)" />
+                                <!-- Pedestal Base -->
+                                <path d="M36 92C36 90.3431 37.3431 89 39 89H81C82.6569 89 84 90.3431 84 92V96H36V92Z" fill="#1C2230" />
+                                <path d="M30 96H90C91.6569 96 93 97.3431 93 99V106C93 107.657 91.6569 109 90 109H30C28.3431 109 27 107.657 27 106V99C27 97.3431 28.3431 96 30 96Z" fill="#0B111E" stroke="#DFBE88" stroke-width="1.2" />
+                                <rect x="44" y="100" width="32" height="4" rx="1.5" fill="url(#castlixTrophyGold)" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials Section: "What Our Clients Say" (Dark Charcoal & Gold) -->
+    @if($sliderTestimonials->isNotEmpty())
+        <section class="relative overflow-hidden bg-navy-dark border-t border-gold-primary/25 py-16 lg:py-20">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(223,190,136,0.08),transparent_60%)]"></div>
+
+            <div class="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"
+                 x-data="{
+                     active: 0,
+                     total: {{ $sliderTestimonials->count() }},
+                     prev() { if (this.total > 1) this.active = (this.active - 1 + this.total) % this.total; },
+                     next() { if (this.total > 1) this.active = (this.active + 1) % this.total; }
+                 }">
+                <div class="text-center max-w-2xl mx-auto">
+                    <div class="flex items-center justify-center gap-4">
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-primary/50"></span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream-light">
+                            What Our Clients Say
+                        </h2>
+                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-primary/50"></span>
+                    </div>
+                </div>
+
+                <!-- Interactive Carousel -->
+                <div class="mt-10 relative rounded-3xl border border-gold-primary/25 bg-[#101522]/85 px-5 py-10 sm:px-14 sm:py-12 shadow-[0_20px_60px_rgba(0,0,0,0.55)]">
+                    <div class="flex items-center justify-between gap-4 sm:gap-8">
+                        <!-- Left Gold Arrow (<) -->
+                        <button type="button"
+                                @click="prev()"
+                                aria-label="Previous Testimonial"
+                                class="shrink-0 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-gold-primary/45 bg-navy-dark text-gold-primary hover:bg-gold-primary hover:text-navy-dark transition">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Slides -->
+                        <div class="flex-1 min-w-0">
+                            @foreach($sliderTestimonials as $index => $item)
+                                <div x-show="active === {{ $index }}"
+                                     @if($index > 0) x-cloak @endif
+                                     x-transition:enter="transition ease-out duration-300"
+                                     x-transition:enter-start="opacity-0"
+                                     x-transition:enter-end="opacity-100"
+                                     class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 text-center md:text-left">
+                                    <!-- Quote & Attribution -->
+                                    <div class="flex-1 min-w-0 order-2 md:order-1">
+                                        <span class="block font-serif text-5xl leading-none text-gold-primary select-none" aria-hidden="true">&ldquo;</span>
+                                        <blockquote class="-mt-2 font-serif italic text-lg sm:text-2xl text-cream-light leading-relaxed">
+                                            {{ $item->quote }}
+                                        </blockquote>
+                                        <p class="mt-4 text-xs sm:text-sm font-medium tracking-wide text-gold-primary">
+                                            &mdash; {{ $item->client_name }}@if(!empty($item->role_company))<span class="text-cream-light/65">, {{ $item->role_company }}</span>@endif
+                                        </p>
+                                    </div>
+
+                                    <!-- Circular Client Portrait with Thin Gold Ring Border -->
+                                    <div class="shrink-0 order-1 md:order-2">
+                                        <div class="rounded-full border-2 border-gold-primary/80 p-1 bg-navy-dark shadow-[0_0_25px_rgba(223,190,136,0.2)]">
+                                            <img src="{{ $item->photo_url }}"
+                                                 alt="{{ $item->client_name }}"
+                                                 class="h-24 w-24 sm:h-28 sm:w-28 rounded-full object-cover object-top">
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <!-- Right Gold Arrow (>) -->
+                        <button type="button"
+                                @click="next()"
+                                aria-label="Next Testimonial"
+                                class="shrink-0 flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-gold-primary/45 bg-navy-dark text-gold-primary hover:bg-gold-primary hover:text-navy-dark transition">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    @if($sliderTestimonials->count() > 1)
+                        <div class="mt-8 flex items-center justify-center gap-2">
+                            @foreach($sliderTestimonials as $index => $item)
+                                <button type="button"
+                                        @click="active = {{ $index }}"
+                                        :class="active === {{ $index }} ? 'w-6 bg-gold-primary' : 'w-2 bg-gold-primary/30 hover:bg-gold-primary/60'"
+                                        class="h-2 rounded-full transition-all duration-300"
+                                        aria-label="Go to testimonial {{ $index + 1 }}"></button>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </section>
+    @endif
 </x-layouts.app>

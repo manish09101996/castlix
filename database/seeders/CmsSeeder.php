@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\Page;
 use App\Models\SiteSetting;
 use App\Models\TeamMember;
+use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
 class CmsSeeder extends Seeder
@@ -17,7 +18,8 @@ class CmsSeeder extends Seeder
             // Hero
             ['group' => 'hero', 'key' => 'hero_eyebrow', 'label' => 'Hero Eyebrow Text', 'type' => 'text', 'value' => 'CASTING • CREATIVITY • PRODUCTION'],
             ['group' => 'hero', 'key' => 'hero_title', 'label' => 'Hero Title (Line 1)', 'type' => 'text', 'value' => 'Every Face Has a Story.'],
-            ['group' => 'hero', 'key' => 'hero_title_highlight', 'label' => 'Hero Highlighted Title (Gold Italic)', 'type' => 'text', 'value' => 'Every Talent Has a Future.'],
+            ['group' => 'hero', 'key' => 'hero_title_highlight', 'label' => 'Hero Title (Line 2)', 'type' => 'text', 'value' => 'Every Talent Has a Future.'],
+            ['group' => 'hero', 'key' => 'hero_tagline', 'label' => 'Hero Subheading (Gold Italic)', 'type' => 'text', 'value' => 'Where Talent Meets Opportunity.'],
             ['group' => 'hero', 'key' => 'hero_subtitle', 'label' => 'Hero Subtitle', 'type' => 'textarea', 'value' => 'Discover talent. Create possibilities. Produce extraordinary work across feature films, OTT originals, luxury fashion campaigns, and commercials.'],
             ['group' => 'hero', 'key' => 'hero_image', 'label' => 'Hero Portrait Image', 'type' => 'image', 'value' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85'],
             ['group' => 'hero', 'key' => 'hero_primary_btn_text', 'label' => 'Primary Button Text', 'type' => 'text', 'value' => 'Explore Talent'],
@@ -218,6 +220,41 @@ class CmsSeeder extends Seeder
             Faq::updateOrCreate(
                 ['category' => $faq['category'], 'question' => $faq['question']],
                 array_merge($faq, ['is_active' => true])
+            );
+        }
+
+        // 5. Client Testimonials
+        $testimonials = [
+            [
+                'client_name' => 'Rhea Deshmukh',
+                'role_company' => 'Leading Advertising Agency',
+                'quote' => 'CASTLIX made our casting process seamless and professional.',
+                'photo' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80',
+                'sort_order' => 1,
+                'is_active' => true,
+            ],
+            [
+                'client_name' => 'Vikram Malhotra',
+                'role_company' => 'Executive Producer, CineWave Studios',
+                'quote' => 'From curated digital shortlists to final look tests, the precision and speed of the CASTLIX team elevated our entire OTT series production.',
+                'photo' => 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80',
+                'sort_order' => 2,
+                'is_active' => true,
+            ],
+            [
+                'client_name' => 'Anjali Singhania',
+                'role_company' => 'Creative Director, Aurelia Couture',
+                'quote' => 'Every model we booked through CASTLIX brought editorial poise and camera readiness to our luxury festive campaign.',
+                'photo' => 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=500&q=80',
+                'sort_order' => 3,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($testimonials as $testimonial) {
+            Testimonial::updateOrCreate(
+                ['client_name' => $testimonial['client_name'], 'role_company' => $testimonial['role_company']],
+                $testimonial
             );
         }
     }

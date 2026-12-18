@@ -327,4 +327,88 @@ class CastlixPlatformTest extends TestCase
             'admin_notes' => 'Called and shared deck.',
         ]);
     }
+
+    public function test_homepage_sections_and_featured_talent_band_render_correctly(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200)
+            ->assertSee('Has a Story.')
+            ->assertSee('Every Talent Has a')
+            ->assertSee('Where Talent Meets Opportunity.')
+            ->assertSee('For Talent')
+            ->assertSee('Join CASTLIX')
+            ->assertSee('For Brands &amp; Casting', false)
+            ->assertSee('Work With Us')
+            ->assertSee('Comprehensive solutions for talent and brands')
+            ->assertSee('Portfolio Packages')
+            ->assertSee('Digital Casting')
+            ->assertSee('Talent Discovery')
+            ->assertSee('Production Services')
+            ->assertSee('Casting Calls')
+            ->assertSee('Brand Partnerships')
+            // Section 1: Featured Talent & Casting Calls Band
+            ->assertSee('Featured Talent')
+            ->assertSee('Discover exceptional talent from our growing community.')
+            ->assertSee('Explore Talent')
+            ->assertSee('Exciting opportunities for fresh talent.')
+            ->assertSee('View Casting Calls')
+            // Section 2: Studio & Why Choose Us
+            ->assertSee('Our Studio')
+            ->assertSee('State-of-the-art studio for portfolios, auditions and productions.')
+            ->assertSee('Know More')
+            ->assertSee('Why Choose CASTLIX?')
+            ->assertSee('Professional &amp; Trusted Platform', false)
+            ->assertSee('Equal Focus on Talent &amp; Brands', false)
+            ->assertSee('Secure &amp; Transparent Process', false)
+            ->assertSee('Premium Production Support', false)
+            // Section 6: What Our Clients Say
+            ->assertSee('What Our Clients Say')
+            ->assertSee('CASTLIX made our casting process seamless and professional.')
+            // Must NOT include old Our Work split section CTA
+            ->assertDontSee('View Portfolio')
+            ->assertDontSee('Talent Onboarding');
+
+        // Verify 5 featured talent cards are passed to the homepage
+        $featuredTalents = $response->viewData('featuredTalents');
+        $this->assertCount(5, $featuredTalents);
+    }
+
+    public function test_testimonials_admin_crud_works(): void
+    {
+        $admin = User::where('email', 'admin@castlix.com')->firstOrFail();
+        $talentUser = User::where('email', 'talent@castlix.com')->firstOrFail();
+
+        $this->actingAs($talentUser)->get(route('admin.testimonials.index'))->assertStatus(403);
+
+        $this->actingAs($admin)->get(route('admin.testimonials.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.testimonials.create'))->assertStatus(200);
+
+        $this->actingAs($admin)->post(route('admin.testimonials.store'), [
+            'client_name' => 'Karan Kapoor',
+            'role_company' => 'Spotlight Productions',
+            'quote' => 'Outstanding talent roster and rapid turnaround.',
+            'sort_order' => 4,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.testimonials.index'));
+
+        $testimonial = \App\Models\Testimonial::where('client_name', 'Karan Kapoor')->firstOrFail();
+
+        $this->actingAs($admin)->get(route('admin.testimonials.edit', $testimonial))->assertStatus(200);
+
+        $this->actingAs($admin)->put(route('admin.testimonials.update', $testimonial), [
+            'client_name' => 'Karan Kapoor Updated',
+            'role_company' => 'Spotlight Films',
+            'quote' => 'Updated client testimonial quote.',
+            'sort_order' => 1,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.testimonials.index'));
+
+        $this->actingAs($admin)->patch(route('admin.testimonials.toggle-active', $testimonial))->assertRedirect();
+        $this->assertFalse($testimonial->fresh()->is_active);
+
+        $this->actingAs($admin)->delete(route('admin.testimonials.destroy', $testimonial))
+            ->assertRedirect(route('admin.testimonials.index'));
+        $this->assertDatabaseMissing('testimonials', ['id' => $testimonial->id]);
+    }
 }
