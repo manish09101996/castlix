@@ -372,6 +372,11 @@ class CastlixPlatformTest extends TestCase
         // Verify 5 featured talent cards are passed to the homepage
         $featuredTalents = $response->viewData('featuredTalents');
         $this->assertCount(5, $featuredTalents);
+
+        // Verify mobile navigation drawer matches desktop structure with closed accordions
+        $response->assertDontSee('Our Work &amp; Success Stories', false);
+        $this->assertStringContainsString('<!-- Explore Talent Accordion (Closed by default) -->', $response->getContent());
+        $this->assertStringContainsString('<!-- Our Services Accordion (Closed by default) -->', $response->getContent());
     }
 
     public function test_testimonials_admin_crud_works(): void

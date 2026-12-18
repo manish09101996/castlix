@@ -224,45 +224,121 @@
                         aria-label="Close Menu">&times;</button>
             </div>
 
-            <nav class="flex-1 px-5 py-5 space-y-2 text-sm">
-                <a href="{{ route('home') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('home') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Home</a>
-                <a href="{{ route('about') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('about') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">About Us</a>
+            <nav class="flex-1 px-5 py-5 space-y-1.5 text-sm">
+                <a href="{{ route('home') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('home') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    Home
+                </a>
 
-                <div class="my-2 space-y-1 pl-3 border-l border-gold-primary/30">
-                    <p class="px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-primary">Explore Talent</p>
-                    <a href="{{ route('talent.index') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">All Talent Directory</a>
-                    <a href="{{ route('talent.male-actors') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Male Actors</a>
-                    <a href="{{ route('talent.female-actors') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Female Actors</a>
-                    <a href="{{ route('talent.models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">All Models</a>
-                    <a href="{{ route('talent.male-models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Male Models</a>
-                    <a href="{{ route('talent.female-models') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Female Models</a>
-                    <a href="{{ route('talent.child-artists') }}" class="block rounded-lg px-2 py-1.5 text-xs text-cream-light/85 hover:text-gold-primary">Child Artists</a>
+                <a href="{{ route('about') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('about') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    About Us
+                </a>
+
+                <!-- Explore Talent Accordion (Closed by default) -->
+                <div x-data="{ open: false }">
+                    <button type="button"
+                            @click="open = !open"
+                            :aria-expanded="open"
+                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('talent.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                        <span>Explore Talent</span>
+                        <svg class="h-4 w-4 shrink-0 transition-transform duration-200"
+                             :class="open ? 'rotate-180 text-gold-primary' : 'opacity-80'"
+                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div x-show="open" x-transition x-cloak class="mt-1 ml-3 space-y-1 border-l border-gold-primary/25 pl-3">
+                        <a href="{{ route('talent.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">All Talent Directory</a>
+                        <a href="{{ route('talent.male-actors') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Male Actors</a>
+                        <a href="{{ route('talent.female-actors') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Female Actors</a>
+                        <a href="{{ route('talent.models') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">All Models</a>
+                        <a href="{{ route('talent.male-models') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Male Models</a>
+                        <a href="{{ route('talent.female-models') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Female Models</a>
+                        <a href="{{ route('talent.child-artists') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Child Artists</a>
+                    </div>
                 </div>
 
-                <a href="{{ route('casting-calls.index') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('casting-calls.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Open Casting Calls</a>
-                <a href="{{ route('casting-directors') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('casting-directors') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">For Casting Directors</a>
-                <a href="{{ route('success-stories') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('success-stories') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Our Work &amp; Success Stories</a>
-                <a href="{{ route('our-team') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('our-team') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Our Team</a>
-                <a href="{{ route('faqs') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('faqs') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">FAQs</a>
-                <a href="{{ route('contact') }}" class="block rounded-xl px-3 py-2 font-medium {{ request()->routeIs('contact') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }}">Contact Us</a>
+                <!-- Our Services Accordion (Closed by default) -->
+                <div x-data="{ open: false }">
+                    <button type="button"
+                            @click="open = !open"
+                            :aria-expanded="open"
+                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                        <span>Our Services</span>
+                        <svg class="h-4 w-4 shrink-0 transition-transform duration-200"
+                             :class="open ? 'rotate-180 text-gold-primary' : 'opacity-80'"
+                             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div x-show="open" x-transition x-cloak class="mt-1 ml-3 space-y-1 border-l border-gold-primary/25 pl-3">
+                        <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Open Casting Calls</a>
+                        <a href="{{ route('casting-directors') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">For Casting Directors</a>
+                        <a href="{{ route('our-team') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Our Team</a>
+                        <a href="{{ route('faqs') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">FAQs</a>
+                    </div>
+                </div>
+
+                <a href="{{ route('success-stories') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('success-stories') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    Our Work
+                </a>
+
+                <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    Casting Calls
+                </a>
+
+                <a href="{{ route('contact') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('contact') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    Contact
+                </a>
             </nav>
 
-            <div class="border-t border-gold-primary/15 p-5 space-y-3 shrink-0">
-                <a href="{{ route('contact') }}" class="btn-gold w-full !text-xs">Enquire Now &rarr;</a>
-                <div class="flex flex-wrap gap-2">
+            <!-- Bottom Action Buttons (Matching Desktop) -->
+            <div class="border-t border-gold-primary/20 p-5 space-y-3.5 shrink-0">
+                <div class="flex items-center justify-between gap-3">
+                    <a href="{{ route('shortlist.index') }}" @click="mobileMenuOpen = false"
+                       class="inline-flex items-center gap-1.5 rounded-full border border-gold-primary/30 bg-navy-card px-3.5 py-1.5 text-xs font-medium text-cream-light hover:border-gold-primary transition">
+                        <svg class="h-4 w-4 text-gold-primary shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                        <span>Shortlist</span>
+                        <span x-text="$store.shortlist.count"
+                              class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-gold-primary px-1.5 text-[11px] font-bold text-navy-dark">
+                            {{ $globalShortlistCount ?? 0 }}
+                        </span>
+                    </a>
+
                     @auth
-                        <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="btn-outline-gold flex-1 !text-xs">
-                            {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'Dashboard' }}
-                        </a>
-                        <form method="POST" action="{{ route('logout') }}" class="flex-1">
-                            @csrf
-                            <button type="submit" class="btn-outline-gold w-full !text-xs">Logout</button>
-                        </form>
+                        <div class="flex items-center gap-2.5">
+                            <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" @click="mobileMenuOpen = false"
+                               class="rounded-full border border-cream-light/20 px-3 py-1.5 text-xs font-semibold text-cream-light hover:border-gold-primary hover:text-gold-primary transition">
+                                {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'Dashboard' }}
+                            </a>
+                            <form method="POST" action="{{ route('logout') }}" class="inline">
+                                @csrf
+                                <button type="submit" class="text-xs text-cream-light/65 hover:text-gold-primary transition">Logout</button>
+                            </form>
+                        </div>
                     @else
-                        <a href="{{ route('login') }}" class="btn-outline-gold flex-1 !text-xs">Login</a>
-                        <a href="{{ route('register') }}" class="btn-outline-gold flex-1 !text-xs">Join CASTLIX</a>
+                        <div class="flex items-center gap-3">
+                            <a href="{{ route('login') }}" @click="mobileMenuOpen = false"
+                               class="text-xs font-medium text-cream-light/85 hover:text-gold-primary transition">
+                                Login
+                            </a>
+                            <a href="{{ route('register') }}" @click="mobileMenuOpen = false"
+                               class="text-xs font-medium text-gold-primary hover:text-gold-hover transition">
+                                Join CASTLIX
+                            </a>
+                        </div>
                     @endauth
                 </div>
+
+                <a href="{{ route('contact') }}" @click="mobileMenuOpen = false" class="btn-gold w-full !text-xs">
+                    Enquire Now
+                </a>
             </div>
         </aside>
     </div>
