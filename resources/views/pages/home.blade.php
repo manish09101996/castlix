@@ -1,6 +1,9 @@
 @php
     use App\Models\SiteSetting;
-    $heroImage = SiteSetting::getImageUrl('hero_image', 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85');
+    $rawHeroSetting = SiteSetting::getValue('hero_image');
+    $heroImage = ($rawHeroSetting && ! str_contains($rawHeroSetting, 'photo-1524504388940-b1c1722653e1'))
+        ? SiteSetting::getImageUrl('hero_image', asset('images/hero-collage.jpg'))
+        : asset('images/hero-collage.jpg');
     $womenImage = SiteSetting::getImageUrl('discover_women_image', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85');
     $menImage = SiteSetting::getImageUrl('discover_men_image', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85');
     $kidsImage = SiteSetting::getImageUrl('discover_kids_image', 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85');
@@ -40,43 +43,30 @@
 @endphp
 
 <x-layouts.app>
-    <!-- 1. Cinematic Dark Hero -->
-    <section class="relative overflow-hidden bg-[#06080E]">
-        <!-- Subtle warm gold ambient glow behind right typography -->
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(223,190,136,0.13),transparent_55%)]"></div>
+    <!-- 1. Cinematic Dark Hero (Full-Bleed Talent Collage Background) -->
+    <section class="relative overflow-hidden bg-[#06080E]"
+             style="background-image: url('{{ $heroImage }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <!-- Smooth dark charcoal/black translucent gradient overlay -->
+        <div class="pointer-events-none absolute inset-0"
+             style="background: linear-gradient(180deg, rgba(10, 12, 14, 0.78) 0%, rgba(10, 12, 14, 0.72) 50%, rgba(10, 12, 14, 0.88) 100%);"></div>
+        <!-- Subtle warm gold radial glow -->
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(223,190,136,0.14),transparent_60%)]"></div>
 
-        <!-- Desktop Left Studio Portrait blending smoothly into dark background on the right -->
-        <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[52%] xl:w-[50%]">
-            <img src="{{ $heroImage }}"
-                 alt="CASTLIX Luxury Studio Portrait"
-                 class="h-full w-full object-cover object-[center_20%]">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#06080E]/15 via-[#06080E]/60 via-65% to-[#06080E]"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-transparent to-[#06080E]/35"></div>
-        </div>
-
-        <!-- Mobile / Tablet Portrait -->
-        <div class="relative h-72 sm:h-96 w-full overflow-hidden lg:hidden">
-            <img src="{{ $heroImage }}"
-                 alt="CASTLIX Luxury Studio Portrait"
-                 class="h-full w-full object-cover object-top">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-[#06080E]/30 to-transparent"></div>
-        </div>
-
-        <!-- Right Side Typography & Glassmorphic Action Cards -->
-        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 pt-4 sm:pb-14 lg:py-20">
-            <div class="lg:ml-auto lg:w-[62%] xl:w-[58%]">
+        <!-- Centered Typography & Glassmorphic Action Cards -->
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="mx-auto max-w-4xl">
                 <div class="text-center">
-                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-[3.35rem] font-normal leading-[1.14] tracking-tight text-white">
+                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-[3.45rem] font-normal leading-[1.14] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                         <span class="block">{!! $highlightWord($heroTitleLine1, 'Face') !!}</span>
                         <span class="block mt-1">{!! $highlightWord($heroTitleLine2, 'Future') !!}</span>
                     </h1>
-                    <p class="mt-3 sm:mt-4 font-serif italic text-lg sm:text-2xl text-gold-primary tracking-wide">
+                    <p class="mt-3 sm:mt-4 font-serif italic text-lg sm:text-2xl text-gold-primary tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)]">
                         {{ $heroTagline }}
                     </p>
                 </div>
 
                 <!-- 2 Side-by-Side Glassmorphic Cards -->
-                <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div class="mt-8 sm:mt-11 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <!-- Card 1: For Talent -->
                     <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/75 backdrop-blur-md p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-4">
                         <div class="shrink-0 text-gold-primary">

@@ -21,7 +21,7 @@ class CmsSeeder extends Seeder
             ['group' => 'hero', 'key' => 'hero_title_highlight', 'label' => 'Hero Title (Line 2)', 'type' => 'text', 'value' => 'Every Talent Has a Future.'],
             ['group' => 'hero', 'key' => 'hero_tagline', 'label' => 'Hero Subheading (Gold Italic)', 'type' => 'text', 'value' => 'Where Talent Meets Opportunity.'],
             ['group' => 'hero', 'key' => 'hero_subtitle', 'label' => 'Hero Subtitle', 'type' => 'textarea', 'value' => 'Discover talent. Create possibilities. Produce extraordinary work across feature films, OTT originals, luxury fashion campaigns, and commercials.'],
-            ['group' => 'hero', 'key' => 'hero_image', 'label' => 'Hero Portrait Image', 'type' => 'image', 'value' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85'],
+            ['group' => 'hero', 'key' => 'hero_image', 'label' => 'Hero Portrait Image', 'type' => 'image', 'value' => 'images/hero-collage.jpg'],
             ['group' => 'hero', 'key' => 'hero_primary_btn_text', 'label' => 'Primary Button Text', 'type' => 'text', 'value' => 'Explore Talent'],
             ['group' => 'hero', 'key' => 'hero_primary_btn_link', 'label' => 'Primary Button Link', 'type' => 'url', 'value' => '/talent'],
             ['group' => 'hero', 'key' => 'hero_secondary_btn_text', 'label' => 'Secondary Button Text', 'type' => 'text', 'value' => 'Our Work'],
