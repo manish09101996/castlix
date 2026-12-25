@@ -60,15 +60,15 @@ class CmsSeeder extends Seeder
             // Branding & Contact & Social
             ['group' => 'branding', 'key' => 'site_logo', 'label' => 'Site Logo', 'type' => 'image', 'value' => 'images/castlix-logo.png'],
             ['group' => 'branding', 'key' => 'footer_tagline', 'label' => 'Footer Tagline', 'type' => 'text', 'value' => 'Talent. Vision. Production.'],
-            ['group' => 'contact', 'key' => 'whatsapp_number', 'label' => 'Primary WhatsApp Number (digits with country code)', 'type' => 'text', 'value' => '919820012345'],
+            ['group' => 'contact', 'key' => 'whatsapp_number', 'label' => 'Primary WhatsApp Number (digits with country code)', 'type' => 'text', 'value' => '919005004840'],
             ['group' => 'contact', 'key' => 'whatsapp_message', 'label' => 'Pre-filled WhatsApp Message', 'type' => 'textarea', 'value' => 'Hello CASTLIX, I would like to enquire about casting and talent.'],
-            ['group' => 'contact', 'key' => 'contact_email', 'label' => 'Contact Email', 'type' => 'text', 'value' => 'casting@castlix.com'],
-            ['group' => 'contact', 'key' => 'contact_phone', 'label' => 'Phone Number', 'type' => 'text', 'value' => '+91 98200 12345'],
-            ['group' => 'contact', 'key' => 'address', 'label' => 'Studio Address', 'type' => 'textarea', 'value' => 'Andheri West, Off Link Road, Mumbai 400053, India'],
+            ['group' => 'contact', 'key' => 'contact_email', 'label' => 'Contact Email', 'type' => 'text', 'value' => 'contact.castlix@gmail.com'],
+            ['group' => 'contact', 'key' => 'contact_phone', 'label' => 'Phone Number', 'type' => 'text', 'value' => '+91 9005004840'],
+            ['group' => 'contact', 'key' => 'address', 'label' => 'Studio Address', 'type' => 'textarea', 'value' => '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune'],
             ['group' => 'contact', 'key' => 'operating_hours', 'label' => 'Operating Hours', 'type' => 'text', 'value' => 'Mon – Sat, 10:00 AM – 7:30 PM IST'],
             ['group' => 'social', 'key' => 'social_instagram', 'label' => 'Instagram URL', 'type' => 'url', 'value' => 'https://instagram.com'],
             ['group' => 'social', 'key' => 'social_youtube', 'label' => 'YouTube URL', 'type' => 'url', 'value' => 'https://youtube.com'],
-            ['group' => 'social', 'key' => 'social_facebook', 'label' => 'Facebook URL', 'type' => 'url', 'value' => 'https://facebook.com'],
+            ['group' => 'social', 'key' => 'social_facebook', 'label' => 'Facebook URL', 'type' => 'url', 'value' => 'https://www.facebook.com/share/p/1NZkhdXvyQ/'],
             ['group' => 'social', 'key' => 'social_linkedin', 'label' => 'LinkedIn URL', 'type' => 'url', 'value' => 'https://linkedin.com'],
 
             // SEO & Analytics

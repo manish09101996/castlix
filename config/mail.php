@@ -100,6 +100,6 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
-    'admin_email' => env('MAIL_ADMIN_EMAIL', 'casting@castlix.com'),
+    'admin_email' => env('MAIL_ADMIN_EMAIL', 'contact.castlix@gmail.com'),
 
 ];

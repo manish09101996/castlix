@@ -8,7 +8,7 @@
     $resolvedTitle = $title ?: ($s['seo_meta_title'] ?? 'CASTLIX — Digital Casting & Productions');
     $resolvedMeta = $metaDescription ?: ($s['seo_meta_description'] ?? 'CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.');
     $gaId = $s['google_analytics_id'] ?? null;
-    $waNumber = preg_replace('/\D+/', '', $s['whatsapp_number'] ?? '919820012345');
+    $waNumber = preg_replace('/\D+/', '', $s['whatsapp_number'] ?? '919005004840');
     $waMessage = urlencode($s['whatsapp_message'] ?? 'Hello CASTLIX, I would like to enquire about casting and talent.');
 @endphp
 
@@ -474,9 +474,9 @@
                 <div>
                     <p class="font-semibold uppercase tracking-widest text-gold-primary mb-3">Headquarters</p>
                     <p class="leading-relaxed">
-                        {{ $s['address'] ?? 'Andheri West, Off Link Road, Mumbai 400053, India' }}<br>
-                        {{ $s['contact_email'] ?? 'casting@castlix.com' }}<br>
-                        {{ $s['contact_phone'] ?? '+91 98200 12345' }}
+                        {{ $s['address'] ?? '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune' }}<br>
+                        {{ $s['contact_email'] ?? 'contact.castlix@gmail.com' }}<br>
+                        {{ $s['contact_phone'] ?? '+91 9005004840' }}
                     </p>
                 </div>
             </div>

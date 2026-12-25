@@ -14,16 +14,16 @@
             <div class="lg:col-span-5 space-y-6">
                 <div class="rounded-2xl bg-navy-primary text-cream-light p-8 shadow-xl space-y-6">
                     <div>
-                        <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Mumbai Studio</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['address'] ?? 'Andheri West, Off Link Road, Mumbai 400053' }}</p>
+                        <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Pune Studio</p>
+                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['address'] ?? '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune' }}</p>
                     </div>
                     <div>
                         <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Direct Email</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_email'] ?? 'casting@castlix.com' }}</p>
+                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_email'] ?? 'contact.castlix@gmail.com' }}</p>
                     </div>
                     <div>
                         <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Casting Hotline</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_phone'] ?? '+91 98200 12345' }}</p>
+                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_phone'] ?? '+91 9005004840' }}</p>
                     </div>
                     <div class="pt-4 border-t border-gold-primary/20">
                         <p class="text-xs text-cream-light/70">Operating Hours: {{ $settings['operating_hours'] ?? 'Mon – Sat, 10:00 AM – 7:30 PM IST' }}</p>
