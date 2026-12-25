@@ -43,30 +43,23 @@
 @endphp
 
 <x-layouts.app>
-    <!-- 1. Cinematic Dark Hero -->
-    <section class="relative overflow-hidden bg-[#06080E]">
-        <!-- Subtle warm gold ambient glow behind right typography -->
+    <!-- 1. Cinematic Dark Hero (Full-Width Collage Background + Original Right-Aligned Layout) -->
+    <section class="relative overflow-hidden bg-[#06080E]"
+             style="background-image: url('{{ $heroImage }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+        <!-- Mobile dark readability overlay -->
+        <div class="pointer-events-none absolute inset-0 lg:hidden"
+             style="background: linear-gradient(180deg, rgba(6, 8, 14, 0.68) 0%, rgba(6, 8, 14, 0.78) 55%, rgba(6, 8, 14, 0.90) 100%);"></div>
+
+        <!-- Desktop directional dark overlay: lighter on left to showcase collage, darker on right for crisp text & cards -->
+        <div class="pointer-events-none hidden lg:block absolute inset-0"
+             style="background: linear-gradient(90deg, rgba(6, 8, 14, 0.30) 0%, rgba(6, 8, 14, 0.58) 42%, rgba(6, 8, 14, 0.80) 68%, rgba(6, 8, 14, 0.84) 100%);"></div>
+
+        <!-- Subtle top/bottom vignette + warm gold glow behind typography -->
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06080E]/80 via-transparent to-[#06080E]/40"></div>
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,rgba(223,190,136,0.13),transparent_55%)]"></div>
 
-        <!-- Desktop Left Talent Collage blending smoothly into dark background on the right -->
-        <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[52%] xl:w-[50%]">
-            <img src="{{ $heroImage }}"
-                 alt="CASTLIX Talent Collage"
-                 class="h-full w-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#06080E]/15 via-[#06080E]/60 via-65% to-[#06080E]"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-transparent to-[#06080E]/35"></div>
-        </div>
-
-        <!-- Mobile / Tablet Collage Banner -->
-        <div class="relative h-72 sm:h-96 w-full overflow-hidden lg:hidden">
-            <img src="{{ $heroImage }}"
-                 alt="CASTLIX Talent Collage"
-                 class="h-full w-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-[#06080E]/30 to-transparent"></div>
-        </div>
-
-        <!-- Right Side Typography & Glassmorphic Action Cards -->
-        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 pt-4 sm:pb-14 lg:py-20">
+        <!-- Right Side Typography & Glassmorphic Action Cards (Exact Original Placement) -->
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
             <div class="lg:ml-auto lg:w-[62%] xl:w-[58%]">
                 <div class="text-center">
                     <h1 class="font-serif text-3xl sm:text-5xl xl:text-[3.35rem] font-normal leading-[1.14] tracking-tight text-white">
