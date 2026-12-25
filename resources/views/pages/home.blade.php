@@ -674,4 +674,39 @@
             </div>
         </section>
     @endif
+
+    <!-- 8. Latest from Our Blog (Dark Charcoal & Champagne Gold, Above Footer) -->
+    @if(($latestBlogs ?? collect())->isNotEmpty())
+        <section class="relative overflow-hidden bg-[#0B0E17] border-t border-gold-primary/20 py-16 lg:py-20">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(223,190,136,0.08),transparent_60%)]"></div>
+
+            <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <div class="flex items-center justify-center gap-4">
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-primary/50"></span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">
+                            Latest from Our Blog
+                        </h2>
+                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-primary/50"></span>
+                    </div>
+                    <p class="mt-3 text-sm sm:text-base text-cream-light/65">
+                        Casting tips, industry news, audition guides and behind-the-scenes stories.
+                    </p>
+                </div>
+
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    @foreach($latestBlogs as $blog)
+                        <x-blog-card :blog="$blog" />
+                    @endforeach
+                </div>
+
+                <div class="mt-10 text-center">
+                    <a href="{{ route('blog.index') }}" class="btn-outline-gold">
+                        <span>View All Articles</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    @endif
 </x-layouts.app>

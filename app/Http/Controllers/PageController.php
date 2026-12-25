@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Mail\EnquiryReceivedMail;
+use App\Models\Blog;
 use App\Models\Client;
 use App\Models\Enquiry;
 use App\Models\Faq;
@@ -65,7 +66,16 @@ class PageController extends Controller
             $clients = collect();
         }
 
-        return view('pages.home', compact('featuredTalents', 'stories', 'settings', 'testimonials', 'hasTestimonialsInDb', 'clients', 'hasClientsInDb'));
+        $latestBlogs = collect();
+        try {
+            if (Schema::hasTable('blogs')) {
+                $latestBlogs = Blog::published()->take(3)->get();
+            }
+        } catch (\Throwable) {
+            $latestBlogs = collect();
+        }
+
+        return view('pages.home', compact('featuredTalents', 'stories', 'settings', 'testimonials', 'hasTestimonialsInDb', 'clients', 'hasClientsInDb', 'latestBlogs'));
     }
 
     public function about(): View

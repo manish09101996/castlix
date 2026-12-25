@@ -484,4 +484,83 @@ class CastlixPlatformTest extends TestCase
         $this->assertDatabaseMissing('clients', ['id' => $client->id]);
         \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($storedPath);
     }
+
+    public function test_blogs_homepage_section_listing_detail_and_admin_crud_work(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $admin = User::where('email', 'admin@castlix.com')->firstOrFail();
+        $talentUser = User::where('email', 'talent@castlix.com')->firstOrFail();
+
+        // Homepage renders "Latest from Our Blog" & "View All Articles"
+        $this->get('/')->assertStatus(200)
+            ->assertSee('Latest from Our Blog')
+            ->assertSee('View All Articles')
+            ->assertSee('How to Record a Standout Self-Tape Audition at Home');
+
+        // Blog listing & category filter & search
+        $this->get('/blog')->assertStatus(200)
+            ->assertSee('Latest Blogs &amp; Insights', false);
+        $this->get('/blog?category=Audition+Guide')->assertStatus(200)
+            ->assertSee('How to Record a Standout Self-Tape Audition at Home')
+            ->assertDontSee('5 Essential Looks Every Model Portfolio Needs in 2026');
+        $this->get('/blog?search=Self-Tape')->assertStatus(200)
+            ->assertSee('How to Record a Standout Self-Tape Audition at Home');
+
+        // Single blog post + related articles
+        $this->get('/blog/how-to-record-standout-self-tape-audition')->assertStatus(200)
+            ->assertSee('Related Articles')
+            ->assertSee('Share Article');
+
+        // Non-admin blocked from /admin/blogs
+        $this->actingAs($talentUser)->get(route('admin.blogs.index'))->assertStatus(403);
+
+        // Admin CRUD
+        $this->actingAs($admin)->get(route('admin.blogs.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.blogs.create'))->assertStatus(200);
+
+        $cover = \Illuminate\Http\UploadedFile::fake()->image('blog-cover.jpg', 1200, 675);
+        $this->actingAs($admin)->post(route('admin.blogs.store'), [
+            'title' => 'Mumbai Audition Etiquette 2026',
+            'slug' => 'mumbai-audition-etiquette-2026',
+            'category' => 'Casting Tips',
+            'featured_image' => $cover,
+            'excerpt' => 'Essential etiquette for in-person casting calls.',
+            'content' => '<p>Always arrive 15 minutes early and carry clean digitals.</p>',
+            'author_name' => 'Aarav Mehra',
+            'published_at' => now()->toDateString(),
+            'meta_title' => 'Mumbai Audition Etiquette',
+            'meta_description' => 'Etiquette tips for actors.',
+            'status' => 'published',
+        ])->assertRedirect(route('admin.blogs.index'));
+
+        $blog = \App\Models\Blog::where('slug', 'mumbai-audition-etiquette-2026')->firstOrFail();
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($blog->featured_image);
+        $this->get('/blog/mumbai-audition-etiquette-2026')->assertStatus(200)->assertSee('Mumbai Audition Etiquette 2026');
+
+        // Toggle status -> draft hides from frontend
+        $this->actingAs($admin)->patch(route('admin.blogs.toggle-status', $blog))->assertRedirect();
+        $this->assertSame('draft', $blog->fresh()->status);
+        $this->get('/blog/mumbai-audition-etiquette-2026')->assertStatus(404);
+
+        // Edit & republish
+        $this->actingAs($admin)->get(route('admin.blogs.edit', $blog))->assertStatus(200);
+        $this->actingAs($admin)->put(route('admin.blogs.update', $blog), [
+            'title' => 'Mumbai & Pune Audition Etiquette',
+            'slug' => 'mumbai-pune-audition-etiquette',
+            'category' => 'Audition Guide',
+            'excerpt' => 'Updated etiquette guide.',
+            'content' => '<p>Updated article body.</p>',
+            'author_name' => 'Aarav Mehra',
+            'published_at' => now()->toDateString(),
+            'status' => 'published',
+        ])->assertRedirect(route('admin.blogs.index'));
+        $this->get('/blog/mumbai-pune-audition-etiquette')->assertStatus(200)->assertSee('Mumbai &amp; Pune Audition Etiquette', false);
+
+        // Delete cleans up file & record
+        $imagePath = $blog->fresh()->featured_image;
+        $this->actingAs($admin)->delete(route('admin.blogs.destroy', $blog))
+            ->assertRedirect(route('admin.blogs.index'));
+        $this->assertDatabaseMissing('blogs', ['id' => $blog->id]);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($imagePath);
+    }
 }

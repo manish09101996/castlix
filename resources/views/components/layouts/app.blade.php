@@ -59,7 +59,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-[13px] font-medium text-cream-light/85 whitespace-nowrap">
+                <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-[13px] font-medium text-cream-light/85 whitespace-nowrap">
                     <a href="{{ route('home') }}"
                        class="whitespace-nowrap {{ request()->routeIs('home') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
                         Home
@@ -119,6 +119,11 @@
                     <a href="{{ route('casting-calls.index') }}"
                        class="whitespace-nowrap {{ request()->routeIs('casting-calls.*') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
                         Casting Calls
+                    </a>
+
+                    <a href="{{ route('blog.index') }}"
+                       class="whitespace-nowrap {{ request()->routeIs('blog.*') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
+                        Blog
                     </a>
 
                     <a href="{{ route('contact') }}"
@@ -288,6 +293,11 @@
                 <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false"
                    class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
                     Casting Calls
+                </a>
+
+                <a href="{{ route('blog.index') }}" @click="mobileMenuOpen = false"
+                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('blog.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                    Blog
                 </a>
 
                 <a href="{{ route('contact') }}" @click="mobileMenuOpen = false"

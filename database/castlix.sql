@@ -85,6 +85,45 @@ LOCK TABLES `audition_applications` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `blogs`
+--
+
+DROP TABLE IF EXISTS `blogs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `blogs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `category` varchar(80) NOT NULL,
+  `featured_image` varchar(255) DEFAULT NULL,
+  `excerpt` text NOT NULL,
+  `content` longtext NOT NULL,
+  `author_name` varchar(120) NOT NULL DEFAULT 'CASTLIX Editorial',
+  `published_at` date DEFAULT NULL,
+  `meta_title` varchar(180) DEFAULT NULL,
+  `meta_description` varchar(500) DEFAULT NULL,
+  `status` enum('draft','published') NOT NULL DEFAULT 'published',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `blogs_slug_unique` (`slug`),
+  KEY `blogs_status_published_at_index` (`status`,`published_at`),
+  KEY `blogs_category_status_index` (`category`,`status`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `blogs`
+--
+
+LOCK TABLES `blogs` WRITE;
+/*!40000 ALTER TABLE `blogs` DISABLE KEYS */;
+INSERT INTO `blogs` VALUES (1,'How to Record a Standout Self-Tape Audition at Home','how-to-record-standout-self-tape-audition','Audition Guide','https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=85','Master framing, natural lighting, clean audio, and eye-line discipline so casting directors remember your performance in the first ten seconds.','<p>A great self-tape feels effortless—yet every memorable audition relies on clear technical fundamentals so nothing distracts from your acting.</p><h3>1. Frame and Eye-Line</h3><p>Shoot horizontally in 1080p from mid-chest up. Place your off-camera reader just beside the camera lens so your gaze connects cleanly without staring straight down the barrel.</p><h3>2. Lighting &amp; Sound</h3><p>Face a soft window or ring light with a neutral, uncluttered wall behind you. Record in a quiet room so every vocal nuance lands clearly.</p><h3>3. Slate &amp; Delivery</h3><p>Open with a relaxed, confident slate (name, height, age, city) only if requested, then dive straight into the scene. Keep takes grounded, specific, and true to the brief.</p>','Aarav Mehra','2026-12-23','How to Record a Standout Self-Tape Audition — CASTLIX','Learn framing, lighting, audio, and delivery tips from CASTLIX casting directors for standout self-tape auditions.','published','2026-12-25 08:41:00','2026-12-25 08:41:00'),(2,'5 Essential Looks Every Model Portfolio Needs in 2026','5-essential-looks-model-portfolio-2026','Casting Tips','https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85','From raw natural-light digitals to editorial couture and commercial lifestyle frames, discover what agencies look for before booking talent.','<p>Casting directors and brand creative leads spend less than fifteen seconds scanning a digital comp card. Your portfolio needs range without clutter.</p><h3>The Core Five Frames</h3><ul><li><strong>Clean Digitals:</strong> Unretouched daylight headshot and full-length profile in fitted neutral attire.</li><li><strong>Commercial Smile:</strong> Warm, approachable expression ideal for TVCs and lifestyle brands.</li><li><strong>Editorial Close-Up:</strong> High-contrast studio portrait showcasing bone structure and gaze.</li><li><strong>Runway / Silhouette:</strong> Full-body movement shot demonstrating posture and proportions.</li><li><strong>Character / Athleisure:</strong> Dynamic styling that proves versatility across categories.</li></ul>','Nandini Kapoor','2026-12-19','5 Essential Looks Every Model Portfolio Needs — CASTLIX','Build a versatile modelling portfolio with the five core frames casting directors expect.','published','2026-12-25 08:41:00','2026-12-25 08:41:00'),(3,'Inside OTT & Brand Casting Trends Across India','ott-and-brand-casting-trends-india','Industry News','https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=85','Regional authenticity, bilingual performers, and hyper-real commercial casting are reshaping how studios discover fresh screen faces from Pune to Mumbai.','<p>Streaming originals and pan-India ad films have transformed casting briefs. Today, authenticity in dialect, lived-in body language, and multi-city scouting matter more than ever.</p><h3>Regional Hubs Taking Center Stage</h3><p>Talent from Pune, Bangalore, Ahmedabad, and Hyderabad are booking national leads directly via digital auditions and curated shortlist decks—eliminating traditional geography barriers.</p><p>Keep your CASTLIX profile updated with accurate language tags, recent reels, and clean portraits so producers can shortlist you immediately.</p>','Vikramaditya Rao','2026-12-13','OTT & Brand Casting Trends Across India — CASTLIX','Explore how digital shortlists and regional talent hubs are transforming casting across India.','published','2026-12-25 08:41:00','2026-12-25 08:41:00'),(4,'Preparing Child Artists for Their First Commercial Shoot','preparing-child-artists-first-commercial-shoot','Behind the Scenes','https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1200&q=85','A parent and guardian guide to keeping young performers relaxed, expressive, and confident during auditions and studio shoot days.','<p>Child artists shine brightest when a film set feels playful and pressure-free. Preparation starts with turning lines into natural conversation rather than stiff memorization.</p><h3>Tips for Parents</h3><p>Arrive well-rested, pack comfortable clothes and snacks, and let the casting director guide the child directly on camera so expressions stay spontaneous and joyful.</p>','Simran Sethi','2026-12-07','Preparing Child Artists for Their First Shoot — CASTLIX','Practical parent guidance for confident, stress-free child artist auditions and commercial shoots.','published','2026-12-25 08:41:00','2026-12-25 08:41:00');
+/*!40000 ALTER TABLE `blogs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `cache`
 --
 
@@ -105,6 +144,7 @@ CREATE TABLE `cache` (
 
 LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
+INSERT INTO `cache` VALUES ('castlix_site_settings','a:55:{s:12:\"hero_eyebrow\";s:37:\"CASTING • CREATIVITY • PRODUCTION\";s:10:\"hero_title\";s:23:\"Every Face Has a Story.\";s:20:\"hero_title_highlight\";s:26:\"Every Talent Has a Future.\";s:13:\"hero_subtitle\";s:145:\"Discover talent. Create possibilities. Produce extraordinary work across feature films, OTT originals, luxury fashion campaigns, and commercials.\";s:10:\"hero_image\";s:93:\"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85\";s:21:\"hero_primary_btn_text\";s:14:\"Explore Talent\";s:21:\"hero_primary_btn_link\";s:7:\"/talent\";s:23:\"hero_secondary_btn_text\";s:8:\"Our Work\";s:23:\"hero_secondary_btn_link\";s:16:\"/success-stories\";s:16:\"discover_heading\";s:19:\"Discover Our Talent\";s:17:\"discover_subtitle\";s:70:\"A world of diverse faces, unique personalities and exceptional talent.\";s:20:\"discover_women_image\";s:92:\"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85\";s:18:\"discover_men_image\";s:92:\"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85\";s:19:\"discover_kids_image\";s:92:\"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=85\";s:16:\"services_heading\";s:12:\"Our Services\";s:17:\"services_subtitle\";s:60:\"From casting to production – we bring your vision to life.\";s:15:\"service_1_title\";s:23:\"Casting (Kids & Adults)\";s:21:\"service_1_description\";s:52:\"Feature films, OTT series, TVCs & digital campaigns.\";s:14:\"service_1_icon\";s:0:\"\";s:15:\"service_2_title\";s:16:\"Model Portfolios\";s:21:\"service_2_description\";s:44:\"Editorial studio shoots & curated lookbooks.\";s:14:\"service_2_icon\";s:0:\"\";s:15:\"service_3_title\";s:15:\"Digital Casting\";s:21:\"service_3_description\";s:48:\"Instant self-tape shortlists & remote auditions.\";s:14:\"service_3_icon\";s:0:\"\";s:15:\"service_4_title\";s:11:\"Productions\";s:21:\"service_4_description\";s:42:\"End-to-end commercial & visual production.\";s:14:\"service_4_icon\";s:0:\"\";s:21:\"services_studio_image\";s:25:\"images/castlix-studio.jpg\";s:16:\"our_work_heading\";s:8:\"Our Work\";s:17:\"our_work_subtitle\";s:76:\"Campaigns, films and featured talent projects we’re proud of across India.\";s:16:\"join_cta_eyebrow\";s:17:\"Talent Onboarding\";s:14:\"join_cta_title\";s:12:\"Join CASTLIX\";s:17:\"join_cta_subtitle\";s:72:\"For Models, Actors, Child Artists & Fresh Faces ready for the spotlight.\";s:17:\"join_cta_btn_text\";s:12:\"Register Now\";s:9:\"site_logo\";s:23:\"images/castlix-logo.png\";s:14:\"footer_tagline\";s:27:\"Talent. Vision. Production.\";s:15:\"whatsapp_number\";s:12:\"919005004840\";s:16:\"whatsapp_message\";s:64:\"Hello CASTLIX, I would like to enquire about casting and talent.\";s:13:\"contact_email\";s:25:\"contact.castlix@gmail.com\";s:13:\"contact_phone\";s:14:\"+91 9005004840\";s:7:\"address\";s:74:\"3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune\";s:15:\"operating_hours\";s:37:\"Mon – Sat, 10:00 AM – 7:30 PM IST\";s:16:\"social_instagram\";s:21:\"https://instagram.com\";s:14:\"social_youtube\";s:19:\"https://youtube.com\";s:15:\"social_facebook\";s:44:\"https://www.facebook.com/share/p/1NZkhdXvyQ/\";s:15:\"social_linkedin\";s:20:\"https://linkedin.com\";s:14:\"seo_meta_title\";s:41:\"CASTLIX — Digital Casting & Productions\";s:20:\"seo_meta_description\";s:103:\"CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.\";s:19:\"google_analytics_id\";s:0:\"\";s:12:\"hero_tagline\";s:31:\"Where Talent Meets Opportunity.\";s:15:\"clients_heading\";s:11:\"Our Clients\";s:16:\"clients_autoplay\";s:1:\"1\";s:16:\"clients_interval\";s:4:\"3500\";s:16:\"clients_per_view\";s:1:\"4\";}',1798191406);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -396,7 +436,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -405,7 +445,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_01_01_000001_create_cities_table',1),(5,'2026_01_01_000002_create_age_groups_table',1),(6,'2026_01_01_000003_create_talent_profiles_table',1),(7,'2026_01_01_000004_create_talent_galleries_table',1),(8,'2026_01_01_000005_create_shortlists_table',1),(9,'2026_01_01_000006_create_casting_calls_table',1),(10,'2026_01_01_000007_create_audition_applications_table',1),(11,'2026_01_01_000008_create_success_stories_table',1),(12,'2026_01_01_000009_create_enquiries_table',1),(13,'2026_01_01_000010_create_site_settings_and_faqs_tables',1),(14,'2026_01_01_000011_upgrade_cms_tables',1),(15,'2026_01_01_000012_create_testimonials_table',2),(16,'2026_01_01_000013_create_clients_table',3);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2026_01_01_000001_create_cities_table',1),(5,'2026_01_01_000002_create_age_groups_table',1),(6,'2026_01_01_000003_create_talent_profiles_table',1),(7,'2026_01_01_000004_create_talent_galleries_table',1),(8,'2026_01_01_000005_create_shortlists_table',1),(9,'2026_01_01_000006_create_casting_calls_table',1),(10,'2026_01_01_000007_create_audition_applications_table',1),(11,'2026_01_01_000008_create_success_stories_table',1),(12,'2026_01_01_000009_create_enquiries_table',1),(13,'2026_01_01_000010_create_site_settings_and_faqs_tables',1),(14,'2026_01_01_000011_upgrade_cms_tables',1),(15,'2026_01_01_000012_create_testimonials_table',2),(16,'2026_01_01_000013_create_clients_table',3),(17,'2026_01_01_000014_create_blogs_table',4);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -499,7 +539,7 @@ CREATE TABLE `sessions` (
 
 LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
-INSERT INTO `sessions` VALUES ('5bzMIFTSr0MVzRMAO2iIt2lqki4OQlfj5ALPLfl8',1,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTo1OntzOjY6Il90b2tlbiI7czo0MDoiY0c5djBXdXozRHgyNHptMVdrbTQ2d3gxeXpZZU1EcTlGZDg0V3VKSiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDU6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMvYWRtaW4vY2xpZW50cyI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6MzoidXJsIjthOjA6e31zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=',1798187541),('naV8iIDT6x1aOgog2OkeKOmtffJCiFST76ufH1Dv',1,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTo0OntzOjY6Il90b2tlbiI7czo0MDoiRDljRDBNeWtHdU5xZ3RueTdxanhJcjg1Smd1NUUzZjdSbWNJa05mZCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=',1797615930),('v4vQynvXxeq3Z9SGnqzOUL1E6OZ75SASd5Lo42Gy',NULL,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiZFlWNUFDeFZVTG5WUk5HSXBhOGdmcXhibmN0TjV2aVZ4NExzOGRrMSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDk6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMvY2FzdGluZy1kaXJlY3RvcnMiO319',1797449024);
+INSERT INTO `sessions` VALUES ('5bzMIFTSr0MVzRMAO2iIt2lqki4OQlfj5ALPLfl8',1,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTo1OntzOjY6Il90b2tlbiI7czo0MDoiY0c5djBXdXozRHgyNHptMVdrbTQ2d3gxeXpZZU1EcTlGZDg0V3VKSiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjM6InVybCI7YTowOnt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9',1798187806),('naV8iIDT6x1aOgog2OkeKOmtffJCiFST76ufH1Dv',1,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTo0OntzOjY6Il90b2tlbiI7czo0MDoiRDljRDBNeWtHdU5xZ3RueTdxanhJcjg1Smd1NUUzZjdSbWNJa05mZCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=',1797615930),('v4vQynvXxeq3Z9SGnqzOUL1E6OZ75SASd5Lo42Gy',NULL,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiZFlWNUFDeFZVTG5WUk5HSXBhOGdmcXhibmN0TjV2aVZ4NExzOGRrMSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDk6Imh0dHA6Ly9sb2NhbGhvc3QvY2FzdGxpeC9wdWJsaWMvY2FzdGluZy1kaXJlY3RvcnMiO319',1797449024);
 /*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -791,4 +831,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-25 14:04:18
+-- Dump completed on 2026-12-25 14:11:03

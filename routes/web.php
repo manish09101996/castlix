@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AgeGroupController as AdminAgeGroupController;
+use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\CastingCallController as AdminCastingCallController;
 use App\Http\Controllers\Admin\CityController as AdminCityController;
 use App\Http\Controllers\Admin\ClientController as AdminClientController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CastingCallController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
@@ -71,6 +73,12 @@ Route::controller(CastingCallController::class)->prefix('casting-calls')->name('
     Route::post('/{slug}/apply', 'apply')->name('apply');
 });
 
+// E2. Blog & Insights
+Route::controller(BlogController::class)->prefix('blog')->name('blog.')->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/{slug}', 'show')->name('show');
+});
+
 // F. Authentication & User Account Dashboards
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'showLogin')->name('login');
@@ -116,6 +124,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::put('clients/settings', [AdminClientController::class, 'updateSettings'])->name('clients.settings');
     Route::resource('clients', AdminClientController::class)->except(['show']);
     Route::patch('clients/{client}/toggle-active', [AdminClientController::class, 'toggleActive'])->name('clients.toggle-active');
+
+    Route::resource('blogs', AdminBlogController::class)->except(['show']);
+    Route::patch('blogs/{blog}/toggle-status', [AdminBlogController::class, 'toggleStatus'])->name('blogs.toggle-status');
 
     Route::get('pages', [AdminPageController::class, 'index'])->name('pages.index');
     Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
