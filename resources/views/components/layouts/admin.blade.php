@@ -36,6 +36,7 @@
                         ['route' => 'admin.settings.index', 'pattern' => 'admin.settings.*', 'label' => 'Homepage & Settings'],
                         ['route' => 'admin.pages.index', 'pattern' => 'admin.pages.*', 'label' => 'Pages CMS'],
                         ['route' => 'admin.team.index', 'pattern' => 'admin.team.*', 'label' => 'Our Team'],
+                        ['route' => 'admin.clients.index', 'pattern' => 'admin.clients.*', 'label' => 'Our Clients'],
                         ['route' => 'admin.testimonials.index', 'pattern' => 'admin.testimonials.*', 'label' => 'Testimonials'],
                         ['route' => 'admin.faqs.index', 'pattern' => 'admin.faqs.*', 'label' => 'FAQs Manager'],
                     ],

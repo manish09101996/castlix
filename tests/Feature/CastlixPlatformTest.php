@@ -416,4 +416,72 @@ class CastlixPlatformTest extends TestCase
             ->assertRedirect(route('admin.testimonials.index'));
         $this->assertDatabaseMissing('testimonials', ['id' => $testimonial->id]);
     }
+
+    public function test_our_clients_carousel_and_admin_crud_works(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        $admin = User::where('email', 'admin@castlix.com')->firstOrFail();
+        $talentUser = User::where('email', 'talent@castlix.com')->firstOrFail();
+
+        // Non-admin blocked
+        $this->actingAs($talentUser)->get(route('admin.clients.index'))->assertStatus(403);
+
+        // Homepage shows seeded clients (Reebok, adidas, SONY, VIDEOCON)
+        $this->get('/')->assertStatus(200)
+            ->assertSee('Our Clients')
+            ->assertSee('Reebok')
+            ->assertSee('adidas')
+            ->assertSee('SONY')
+            ->assertSee('VIDEOCON');
+
+        // Admin views
+        $this->actingAs($admin)->get(route('admin.clients.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('admin.clients.create'))->assertStatus(200);
+
+        // Create new client with uploaded logo
+        $logoFile = \Illuminate\Http\UploadedFile::fake()->image('puma.png', 300, 120);
+        $this->actingAs($admin)->post(route('admin.clients.store'), [
+            'name' => 'Puma India',
+            'logo' => $logoFile,
+            'website_url' => 'https://in.puma.com',
+            'sort_order' => 10,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.clients.index'));
+
+        $client = \App\Models\Client::where('name', 'Puma India')->firstOrFail();
+        $this->assertTrue($client->is_active);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($client->logo);
+
+        // Edit & Update client
+        $this->actingAs($admin)->get(route('admin.clients.edit', $client))->assertStatus(200);
+        $this->actingAs($admin)->put(route('admin.clients.update', $client), [
+            'name' => 'Puma Global',
+            'website_url' => 'https://puma.com',
+            'sort_order' => 2,
+            'is_active' => 1,
+        ])->assertRedirect(route('admin.clients.index'));
+        $this->assertSame('Puma Global', $client->fresh()->name);
+
+        // Toggle active -> Inactive should hide from homepage
+        $this->actingAs($admin)->patch(route('admin.clients.toggle-active', $client))->assertRedirect();
+        $this->assertFalse($client->fresh()->is_active);
+        $this->get('/')->assertStatus(200)->assertDontSee('Puma Global');
+
+        // Update carousel settings
+        $this->actingAs($admin)->put(route('admin.clients.settings'), [
+            'clients_heading' => 'Trusted Brand Partners',
+            'clients_interval' => 4500,
+            'clients_per_view' => 3,
+            'clients_autoplay' => 1,
+        ])->assertRedirect(route('admin.clients.index'));
+
+        $this->get('/')->assertStatus(200)->assertSee('Trusted Brand Partners');
+
+        // Delete client cleans up file & record
+        $storedPath = $client->logo;
+        $this->actingAs($admin)->delete(route('admin.clients.destroy', $client))
+            ->assertRedirect(route('admin.clients.index'));
+        $this->assertDatabaseMissing('clients', ['id' => $client->id]);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($storedPath);
+    }
 }

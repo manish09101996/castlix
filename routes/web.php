@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AgeGroupController as AdminAgeGroupController;
 use App\Http\Controllers\Admin\CastingCallController as AdminCastingCallController;
 use App\Http\Controllers\Admin\CityController as AdminCityController;
+use App\Http\Controllers\Admin\ClientController as AdminClientController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EnquiryController as AdminEnquiryController;
 use App\Http\Controllers\Admin\FaqController as AdminFaqController;
@@ -111,6 +112,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
     Route::patch('testimonials/{testimonial}/toggle-active', [AdminTestimonialController::class, 'toggleActive'])->name('testimonials.toggle-active');
+
+    Route::put('clients/settings', [AdminClientController::class, 'updateSettings'])->name('clients.settings');
+    Route::resource('clients', AdminClientController::class)->except(['show']);
+    Route::patch('clients/{client}/toggle-active', [AdminClientController::class, 'toggleActive'])->name('clients.toggle-active');
 
     Route::get('pages', [AdminPageController::class, 'index'])->name('pages.index');
     Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');

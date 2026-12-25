@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEnquiryRequest;
 use App\Mail\EnquiryReceivedMail;
+use App\Models\Client;
 use App\Models\Enquiry;
 use App\Models\Faq;
 use App\Models\Page;
@@ -53,7 +54,18 @@ class PageController extends Controller
             $testimonials = collect();
         }
 
-        return view('pages.home', compact('featuredTalents', 'stories', 'settings', 'testimonials', 'hasTestimonialsInDb'));
+        $clients = collect();
+        $hasClientsInDb = false;
+        try {
+            if (Schema::hasTable('clients')) {
+                $hasClientsInDb = Client::count() > 0;
+                $clients = Client::active()->get();
+            }
+        } catch (\Throwable) {
+            $clients = collect();
+        }
+
+        return view('pages.home', compact('featuredTalents', 'stories', 'settings', 'testimonials', 'hasTestimonialsInDb', 'clients', 'hasClientsInDb'));
     }
 
     public function about(): View

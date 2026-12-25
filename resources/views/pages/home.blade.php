@@ -497,4 +497,181 @@
             </div>
         </section>
     @endif
+
+    <!-- 7. Our Clients Logo Carousel (Dark Charcoal & Gold, Above Footer) -->
+    @php
+        $carouselClients = $clients ?? collect();
+        if ($carouselClients->isEmpty() && empty($hasClientsInDb)) {
+            $carouselClients = collect([
+                (object) ['name' => 'Reebok', 'logo_url' => asset('images/clients/reebok.svg'), 'website_url' => null],
+                (object) ['name' => 'adidas', 'logo_url' => asset('images/clients/adidas.svg'), 'website_url' => null],
+                (object) ['name' => 'SONY', 'logo_url' => asset('images/clients/sony.svg'), 'website_url' => null],
+                (object) ['name' => 'VIDEOCON', 'logo_url' => asset('images/clients/videocon.svg'), 'website_url' => null],
+                (object) ['name' => 'Tanishq', 'logo_url' => asset('images/clients/tanishq.svg'), 'website_url' => null],
+                (object) ['name' => 'Netflix', 'logo_url' => asset('images/clients/netflix.svg'), 'website_url' => null],
+            ]);
+        }
+
+        $clientsHeading = $s['clients_heading'] ?? 'Our Clients';
+        $clientsAutoplay = ($s['clients_autoplay'] ?? '1') === '1';
+        $clientsInterval = max(1000, (int) ($s['clients_interval'] ?? 3500));
+        $clientsPerView = max(1, min(6, (int) ($s['clients_per_view'] ?? 4)));
+    @endphp
+
+    @if($carouselClients->isNotEmpty())
+        <section class="relative overflow-hidden bg-[#090C14] border-t border-gold-primary/20 py-14 lg:py-16">
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(223,190,136,0.07),transparent_60%)]"></div>
+
+            <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+                 x-data="{
+                     active: 0,
+                     total: {{ $carouselClients->count() }},
+                     desktopPerView: {{ $clientsPerView }},
+                     perView: {{ $clientsPerView }},
+                     autoplay: {{ $clientsAutoplay ? 'true' : 'false' }},
+                     intervalMs: {{ $clientsInterval }},
+                     paused: false,
+                     timer: null,
+                     touchStartX: 0,
+                     updatePerView() {
+                         const w = window.innerWidth;
+                         if (w >= 1024) {
+                             this.perView = Math.min(this.desktopPerView, this.total);
+                         } else if (w >= 640) {
+                             this.perView = Math.min(3, this.desktopPerView, this.total);
+                         } else if (w >= 460) {
+                             this.perView = Math.min(2, this.total);
+                         } else {
+                             this.perView = 1;
+                         }
+                         if (this.active > this.maxIndex) {
+                             this.active = this.maxIndex;
+                         }
+                     },
+                     get maxIndex() {
+                         return Math.max(0, this.total - this.perView);
+                     },
+                     prev() {
+                         if (this.maxIndex === 0) return;
+                         this.active = this.active <= 0 ? this.maxIndex : this.active - 1;
+                     },
+                     next() {
+                         if (this.maxIndex === 0) return;
+                         this.active = this.active >= this.maxIndex ? 0 : this.active + 1;
+                     },
+                     startAutoplay() {
+                         this.stopAutoplay();
+                         if (!this.autoplay || this.maxIndex === 0) return;
+                         this.timer = setInterval(() => {
+                             if (!this.paused) this.next();
+                         }, this.intervalMs);
+                     },
+                     stopAutoplay() {
+                         if (this.timer) {
+                             clearInterval(this.timer);
+                             this.timer = null;
+                         }
+                     },
+                     onTouchStart(e) {
+                         this.touchStartX = e.changedTouches[0].screenX;
+                     },
+                     onTouchEnd(e) {
+                         const diff = this.touchStartX - e.changedTouches[0].screenX;
+                         if (Math.abs(diff) > 40) {
+                             diff > 0 ? this.next() : this.prev();
+                         }
+                     }
+                 }"
+                 x-init="updatePerView(); startAutoplay()"
+                 @resize.window="updatePerView(); startAutoplay()"
+                 @mouseenter="paused = true"
+                 @mouseleave="paused = false">
+
+                <!-- Centered Serif Heading -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <div class="flex items-center justify-center gap-4">
+                        <span class="h-px flex-1 bg-gradient-to-r from-transparent to-gold-primary/50"></span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-cream-light">
+                            {{ $clientsHeading }}
+                        </h2>
+                        <span class="h-px flex-1 bg-gradient-to-l from-transparent to-gold-primary/50"></span>
+                    </div>
+                </div>
+
+                <!-- Carousel Row with Side Arrows -->
+                <div class="mt-9 relative flex items-center gap-2 sm:gap-4">
+                    <button type="button"
+                            @click="prev()"
+                            x-show="maxIndex > 0"
+                            aria-label="Previous Client"
+                            class="shrink-0 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-gold-primary/40 bg-navy-dark/90 text-gold-primary hover:bg-gold-primary hover:text-navy-dark transition">
+                        <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <div class="flex-1 overflow-hidden"
+                         @touchstart.passive="onTouchStart($event)"
+                         @touchend.passive="onTouchEnd($event)">
+                        <div class="flex transition-transform duration-500 ease-out"
+                             :style="`transform: translateX(-${active * (100 / perView)}%);`">
+                            @foreach($carouselClients as $client)
+                                <div class="shrink-0 px-2 sm:px-2.5"
+                                     :style="`width: ${100 / perView}%;`">
+                                    @if(!empty($client->website_url))
+                                        <a href="{{ $client->website_url }}"
+                                           target="_blank"
+                                           rel="noopener"
+                                           title="{{ $client->name }}"
+                                           class="group flex h-28 sm:h-32 items-center justify-center rounded-2xl border border-gold-primary/30 bg-white/95 px-6 py-5 shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-gold-primary">
+                                            @if(!empty($client->logo_url))
+                                                <img src="{{ $client->logo_url }}"
+                                                     alt="{{ $client->name }}"
+                                                     loading="lazy"
+                                                     class="max-h-14 sm:max-h-16 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105">
+                                            @else
+                                                <span class="font-serif text-lg font-semibold text-navy-dark">{{ $client->name }}</span>
+                                            @endif
+                                        </a>
+                                    @else
+                                        <div class="group flex h-28 sm:h-32 items-center justify-center rounded-2xl border border-gold-primary/30 bg-white/95 px-6 py-5 shadow-[0_10px_28px_rgba(0,0,0,0.35)] transition duration-200 hover:-translate-y-0.5 hover:border-gold-primary">
+                                            @if(!empty($client->logo_url))
+                                                <img src="{{ $client->logo_url }}"
+                                                     alt="{{ $client->name }}"
+                                                     loading="lazy"
+                                                     class="max-h-14 sm:max-h-16 w-auto max-w-full object-contain transition duration-300 group-hover:scale-105">
+                                            @else
+                                                <span class="font-serif text-lg font-semibold text-navy-dark">{{ $client->name }}</span>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            @click="next()"
+                            x-show="maxIndex > 0"
+                            aria-label="Next Client"
+                            class="shrink-0 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-gold-primary/40 bg-navy-dark/90 text-gold-primary hover:bg-gold-primary hover:text-navy-dark transition">
+                        <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div x-show="maxIndex > 0" class="mt-7 flex items-center justify-center gap-2">
+                    <template x-for="dot in (maxIndex + 1)" :key="dot">
+                        <button type="button"
+                                @click="active = dot - 1"
+                                :class="active === (dot - 1) ? 'w-6 bg-gold-primary' : 'w-2 bg-gold-primary/30 hover:bg-gold-primary/60'"
+                                class="h-2 rounded-full transition-all duration-300"
+                                :aria-label="`Go to client slide ${dot}`"></button>
+                    </template>
+                </div>
+            </div>
+        </section>
+    @endif
 </x-layouts.app>

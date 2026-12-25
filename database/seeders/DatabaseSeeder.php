@@ -445,7 +445,8 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 7. CMS Content (Site Settings, Pages, Team Members, FAQs)
+        // 7. CMS Content (Site Settings, Pages, Team Members, FAQs) & Clients
         $this->call(CmsSeeder::class);
+        $this->call(ClientSeeder::class);
     }
 }

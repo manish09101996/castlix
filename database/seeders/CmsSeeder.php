@@ -75,6 +75,12 @@ class CmsSeeder extends Seeder
             ['group' => 'seo', 'key' => 'seo_meta_title', 'label' => 'Global Meta Title', 'type' => 'text', 'value' => 'CASTLIX — Digital Casting & Productions'],
             ['group' => 'seo', 'key' => 'seo_meta_description', 'label' => 'Global Meta Description', 'type' => 'textarea', 'value' => 'CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.'],
             ['group' => 'seo', 'key' => 'google_analytics_id', 'label' => 'Google Analytics (GA4) Measurement ID', 'type' => 'text', 'value' => ''],
+
+            // Clients Carousel Settings
+            ['group' => 'clients', 'key' => 'clients_heading', 'label' => 'Clients Section Heading', 'type' => 'text', 'value' => 'Our Clients'],
+            ['group' => 'clients', 'key' => 'clients_autoplay', 'label' => 'Enable Clients Autoplay', 'type' => 'boolean', 'value' => '1'],
+            ['group' => 'clients', 'key' => 'clients_interval', 'label' => 'Clients Slide Interval (ms)', 'type' => 'text', 'value' => '3500'],
+            ['group' => 'clients', 'key' => 'clients_per_view', 'label' => 'Clients Slides Per View (Desktop)', 'type' => 'text', 'value' => '4'],
         ];
 
         foreach ($settings as $item) {
