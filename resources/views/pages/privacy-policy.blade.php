@@ -1,4 +1,7 @@
-<x-layouts.app :title="$page?->meta_title ?: 'Privacy Policy — CASTLIX'" :metaDescription="$page?->meta_description">
+<x-layouts.app
+    :title="$page?->meta_title ?: 'Privacy Policy — CASTLIX Pune'"
+    :metaDescription="$page?->meta_description ?: 'Read the privacy policy for CASTLIX Digital Casting & Productions in Pune covering artist profiles, portfolio media, and casting enquiries.'"
+>
     <section class="bg-cream-light text-charcoal-text py-16">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
             @if($page?->eyebrow_text)

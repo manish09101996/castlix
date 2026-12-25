@@ -1,4 +1,7 @@
-<x-layouts.app title="Join CASTLIX — Register">
+<x-layouts.app
+    title="Register as Talent or Casting Director — CASTLIX Pune"
+    metaDescription="Join CASTLIX Pune as an actor, model, child artist, or casting director to showcase portfolios and book auditions."
+>
     <section class="bg-navy-dark bg-navy-radial py-14 lg:py-20"
              x-data="{ role: @js(old('role', 'talent')) }">
         <div class="mx-auto max-w-xl px-4">

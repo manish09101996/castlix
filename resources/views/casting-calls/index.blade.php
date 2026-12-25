@@ -1,4 +1,7 @@
-<x-layouts.app title="Open Casting Calls — CASTLIX">
+<x-layouts.app
+    title="Open Casting Calls in Pune & India — CASTLIX"
+    metaDescription="Browse and apply to active Pune and pan-India casting calls for OTT web series, TV commercials, feature films, and brand shoots on CASTLIX."
+>
     <section class="bg-navy-dark border-b border-gold-primary/15 py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Live Auditions</p>

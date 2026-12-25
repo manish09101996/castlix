@@ -5,9 +5,20 @@
 
 @php
     $s = $globalSettings ?? [];
-    $resolvedTitle = $title ?: ($s['seo_meta_title'] ?? 'CASTLIX — Digital Casting & Productions');
-    $resolvedMeta = $metaDescription ?: ($s['seo_meta_description'] ?? 'CASTLIX is India’s luxury digital casting agency and production platform. Your talent. Our spotlight.');
-    $gaId = $s['google_analytics_id'] ?? null;
+    $resolvedTitle = $title ?: ($s['seo_meta_title'] ?? 'CASTLIX — Digital Casting & Modelling Agency in Pune');
+    $resolvedMeta = $metaDescription ?: ($s['seo_meta_description'] ?? 'CASTLIX is Pune’s digital casting agency and production studio at Pimple Saudagar, Pune. Book verified actors, models, and child artists across India.');
+    $gaId = $s['google_analytics_id'] ?? env('GOOGLE_ANALYTICS_ID');
+    $gscVerification = $s['google_site_verification'] ?? env('GOOGLE_SITE_VERIFICATION');
+
+    $canonicalUrl = url()->current();
+    if (app()->environment('production')) {
+        $parsedCanonical = parse_url($canonicalUrl);
+        if (! empty($parsedCanonical['host']) && str_starts_with(strtolower($parsedCanonical['host']), 'www.')) {
+            $nonWww = substr($parsedCanonical['host'], 4);
+            $canonicalUrl = ($parsedCanonical['scheme'] ?? 'https') . '://' . $nonWww . ($parsedCanonical['path'] ?? '');
+        }
+    }
+
     $rawWa = preg_replace('/\D+/', '', $s['whatsapp_number'] ?? '');
     if ($rawWa === '' || $rawWa === '919820012345') {
         $rawWa = '919005004840';
@@ -26,6 +37,41 @@
         ? $s['contact_phone']
         : '+91 9005004840';
     $telHref = '+' . ltrim(preg_replace('/\D+/', '', $displayPhone), '+');
+
+    $isRealProfileUrl = static function (?string $url): bool {
+        if (! $url) {
+            return false;
+        }
+        $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+        return $path !== '';
+    };
+
+    $socialLinks = [
+        'instagram' => $isRealProfileUrl($s['social_instagram'] ?? null) ? $s['social_instagram'] : null,
+        'youtube' => $isRealProfileUrl($s['social_youtube'] ?? null) ? $s['social_youtube'] : null,
+        'facebook' => $isRealProfileUrl($s['social_facebook'] ?? null) ? $s['social_facebook'] : null,
+        'linkedin' => $isRealProfileUrl($s['social_linkedin'] ?? null) ? $s['social_linkedin'] : null,
+    ];
+
+    $schemaData = [
+        '@context' => 'https://schema.org',
+        '@type' => ['LocalBusiness', 'Organization'],
+        'name' => 'CASTLIX — Digital Casting & Productions',
+        'url' => url('/'),
+        'logo' => \App\Models\SiteSetting::getImageUrl('site_logo', asset('images/castlix-logo.png')),
+        'telephone' => $displayPhone,
+        'email' => $displayEmail,
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar',
+            'addressLocality' => 'Pune',
+            'addressRegion' => 'Maharashtra',
+            'postalCode' => '411027',
+            'addressCountry' => 'IN',
+        ],
+        'openingHours' => 'Mo-Sa 10:00-19:30',
+        'sameAs' => array_values(array_filter($socialLinks)),
+    ];
 @endphp
 
 <!DOCTYPE html>
@@ -35,13 +81,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="{{ $resolvedMeta }}">
+    @if($gscVerification)
+        <meta name="google-site-verification" content="{{ $gscVerification }}">
+    @endif
 
     <title>{{ $resolvedTitle }}</title>
+    <link rel="canonical" href="{{ $canonicalUrl }}">
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/favicon-16x16.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/apple-touch-icon.png') }}">
+
+    <script type="application/ld+json">{!! json_encode($schemaData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     @if($gaId)
         <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
@@ -117,14 +169,19 @@
                     <div class="relative shrink-0" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
                         <button type="button"
                                 @click="open = !open"
-                                class="inline-flex items-center gap-1 whitespace-nowrap {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*') ? 'text-gold-primary' : 'hover:text-gold-primary' }} transition">
+                                class="inline-flex items-center gap-1 whitespace-nowrap {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*', 'services.*') ? 'text-gold-primary' : 'hover:text-gold-primary' }} transition">
                             <span>Our Services</span>
                             <svg class="h-3.5 w-3.5 opacity-80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
                         <div x-show="open" x-transition x-cloak
-                             class="absolute left-0 mt-2 w-56 rounded-2xl border border-gold-primary/20 bg-navy-card p-2 shadow-2xl">
+                             class="absolute left-0 mt-2 w-64 rounded-2xl border border-gold-primary/20 bg-navy-card p-2 shadow-2xl">
+                            <a href="{{ route('services.modelling-portfolio') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Modelling Portfolio Shoots (Pune)</a>
+                            <a href="{{ route('services.casting-brands') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Casting for Brands (Pune)</a>
+                            <a href="{{ route('services.child-artists') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Child Artists Casting (Pune)</a>
+                            <a href="{{ route('services.actors-models') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Actors &amp; Models in Pune</a>
+                            <div class="my-1.5 border-t border-gold-primary/15"></div>
                             <a href="{{ route('casting-calls.index') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Open Casting Calls</a>
                             <a href="{{ route('casting-directors') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">For Casting Directors</a>
                             <a href="{{ route('our-team') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Our Team</a>
@@ -286,7 +343,7 @@
                     <button type="button"
                             @click="open = !open"
                             :aria-expanded="open"
-                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*', 'services.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
                         <span>Our Services</span>
                         <svg class="h-4 w-4 shrink-0 transition-transform duration-200"
                              :class="open ? 'rotate-180 text-gold-primary' : 'opacity-80'"
@@ -295,6 +352,10 @@
                         </svg>
                     </button>
                     <div x-show="open" x-transition x-cloak class="mt-1 ml-3 space-y-1 border-l border-gold-primary/25 pl-3">
+                        <a href="{{ route('services.modelling-portfolio') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Modelling Portfolio Shoots (Pune)</a>
+                        <a href="{{ route('services.casting-brands') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Casting for Brands (Pune)</a>
+                        <a href="{{ route('services.child-artists') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Child Artists Casting (Pune)</a>
+                        <a href="{{ route('services.actors-models') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Actors &amp; Models in Pune</a>
                         <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Open Casting Calls</a>
                         <a href="{{ route('casting-directors') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">For Casting Directors</a>
                         <a href="{{ route('our-team') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Our Team</a>
@@ -435,26 +496,26 @@
                 </p>
 
                 <div class="flex items-center gap-3">
-                    @if(!empty($s['social_instagram']))
-                        <a href="{{ $s['social_instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"
+                    @if(!empty($socialLinks['instagram']))
+                        <a href="{{ $socialLinks['instagram'] }}" target="_blank" rel="noopener" aria-label="Instagram"
                            class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
                         </a>
                     @endif
-                    @if(!empty($s['social_youtube']))
-                        <a href="{{ $s['social_youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube"
+                    @if(!empty($socialLinks['youtube']))
+                        <a href="{{ $socialLinks['youtube'] }}" target="_blank" rel="noopener" aria-label="YouTube"
                            class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
                             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 15l5.19-3L10 9v6zm11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg>
                         </a>
                     @endif
-                    @if(!empty($s['social_facebook']))
-                        <a href="{{ $s['social_facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook"
+                    @if(!empty($socialLinks['facebook']))
+                        <a href="{{ $socialLinks['facebook'] }}" target="_blank" rel="noopener" aria-label="Facebook"
                            class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
                             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
                         </a>
                     @endif
-                    @if(!empty($s['social_linkedin']))
-                        <a href="{{ $s['social_linkedin'] }}" target="_blank" rel="noopener" aria-label="LinkedIn"
+                    @if(!empty($socialLinks['linkedin']))
+                        <a href="{{ $socialLinks['linkedin'] }}" target="_blank" rel="noopener" aria-label="LinkedIn"
                            class="flex h-9 w-9 items-center justify-center rounded-full border border-cream-light/25 text-cream-light/80 hover:border-gold-primary hover:text-gold-primary transition">
                             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                         </a>

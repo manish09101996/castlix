@@ -1,4 +1,7 @@
-<x-layouts.app title="Our Team — CASTLIX">
+<x-layouts.app
+    title="Our Team — CASTLIX Pune Casting & Production Agency"
+    metaDescription="Meet the casting directors, talent managers, and studio producers behind CASTLIX in Pimple Saudagar, Pune."
+>
     <section class="bg-navy-dark py-16 border-b border-gold-primary/15">
         <div class="mx-auto max-w-4xl px-4 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Leadership &amp; Scouts</p>

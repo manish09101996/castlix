@@ -21,6 +21,7 @@ use App\Http\Controllers\CastingCallController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ShortlistController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TalentController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -35,6 +36,9 @@ Route::get('/storage/{path}', function (string $path) {
     return response()->file(Storage::disk('public')->path($safePath));
 })->where('path', '.*')->name('storage.fallback');
 
+// Dynamic XML Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+
 // A. Public Pages
 Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
@@ -47,6 +51,22 @@ Route::controller(PageController::class)->group(function () {
     Route::post('/contact', 'storeContact')->name('contact.store');
     Route::get('/privacy-policy', 'privacyPolicy')->name('privacy-policy');
     Route::get('/terms-and-conditions', 'terms')->name('terms');
+
+    // Dedicated Pune Service Pages
+    Route::prefix('services')->name('services.')->group(function () {
+        Route::get('/modelling-portfolio-shoots-pune', fn () => app(PageController::class)->service('modelling-portfolio-shoots-pune'))
+            ->name('modelling-portfolio');
+        Route::get('/casting-for-brands-pune', fn () => app(PageController::class)->service('casting-for-brands-pune'))
+            ->name('casting-brands');
+        Route::get('/child-artists-pune', fn () => app(PageController::class)->service('child-artists-pune'))
+            ->name('child-artists');
+        Route::get('/actors-and-models-pune', fn () => app(PageController::class)->service('actors-and-models-pune'))
+            ->name('actors-models');
+
+        // Clean redirects for service strip aliases
+        Route::redirect('/portfolio-packages', '/services/modelling-portfolio-shoots-pune', 301)->name('portfolio-packages');
+        Route::redirect('/brand-partnerships', '/services/casting-for-brands-pune', 301)->name('brand-partnerships');
+    });
 });
 
 // B. Talent Directory & Profile

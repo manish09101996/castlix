@@ -17,13 +17,16 @@
     $waMsg = urlencode($settings['whatsapp_message'] ?? 'Hello CASTLIX, I would like to enquire about casting and talent.');
 @endphp
 
-<x-layouts.app title="Contact Us — CASTLIX">
+<x-layouts.app
+    title="Contact CASTLIX Pune — Casting & Portfolio Studio"
+    metaDescription="Visit or contact CASTLIX at 3rd Floor 308, 21 Vantage, PK Chowk, Pimple Saudagar, Pune. Call +91 9005004840 for casting, talent booking, or portfolio shoots."
+>
     <section class="bg-navy-dark py-16 border-b border-gold-primary/15">
         <div class="mx-auto max-w-4xl px-4 text-center">
-            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Casting &amp; Production Desk</p>
-            <h1 class="mt-3 font-serif text-4xl sm:text-5xl font-semibold text-cream-light">Enquire With CASTLIX</h1>
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Pimple Saudagar, Pune &bull; Casting Desk</p>
+            <h1 class="mt-3 font-serif text-4xl sm:text-5xl font-semibold text-cream-light">Enquire With CASTLIX Pune</h1>
             <p class="mt-4 text-sm sm:text-base text-cream-light/75">
-                Whether you are casting a national campaign, booking a portfolio shoot, or seeking representation, our team responds within 24 hours.
+                Whether you are casting a brand campaign, booking a modelling portfolio shoot in Pune, or seeking representation, our team responds within 24 hours.
             </p>
         </div>
     </section>

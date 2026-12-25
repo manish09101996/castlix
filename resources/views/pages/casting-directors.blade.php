@@ -1,4 +1,7 @@
-<x-layouts.app :title="$page?->meta_title ?: 'For Casting Directors — CASTLIX'" :metaDescription="$page?->meta_description">
+<x-layouts.app
+    :title="$page?->meta_title ?: 'For Casting Directors — CASTLIX Pune Talent Agency'"
+    :metaDescription="$page?->meta_description ?: 'Cast verified actors, models, and child artists from Pune and pan-India with CASTLIX. Filter by age, city, and category and shortlist in one click.'"
+>
     <section class="bg-navy-dark py-16 lg:py-24 border-b border-gold-primary/15">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">
@@ -34,7 +37,7 @@
                     {{ $page?->section_2_title ?? 'Self-Tapes, Look Tests & Production Coordination' }}
                 </h2>
                 <p class="mt-3 text-sm text-charcoal-text/75 leading-relaxed whitespace-pre-line">
-                    {{ $page?->section_2_body ?? 'Need custom self-tapes, look tests, or studio space? Our Mumbai and regional casting teams manage scheduling, contracts, and shoot logistics.' }}
+                    {{ $page?->section_2_body ?? 'Need custom self-tapes, look tests, or studio space? Our Pune and regional casting teams manage scheduling, contracts, and shoot logistics.' }}
                 </p>
             </div>
         </div>

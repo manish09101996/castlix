@@ -1,4 +1,7 @@
-<x-layouts.app :title="$page?->meta_title ?: 'Terms & Conditions — CASTLIX'" :metaDescription="$page?->meta_description">
+<x-layouts.app
+    :title="$page?->meta_title ?: 'Terms & Conditions — CASTLIX Pune'"
+    :metaDescription="$page?->meta_description ?: 'Review the terms and conditions for talent representation, auditions, portfolio bookings, and client engagements with CASTLIX Pune.'"
+>
     <section class="bg-cream-light text-charcoal-text py-16">
         <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
             @if($page?->eyebrow_text)

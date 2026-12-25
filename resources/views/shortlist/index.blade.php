@@ -1,4 +1,7 @@
-<x-layouts.app title="My Casting Shortlist — CASTLIX">
+<x-layouts.app
+    title="My Casting Shortlist — CASTLIX Pune"
+    metaDescription="Review your shortlisted actors, models, and child artists on CASTLIX and send one consolidated booking or audition request to our Pune casting team."
+>
     <section class="bg-navy-dark border-b border-gold-primary/15 py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

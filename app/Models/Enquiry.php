@@ -36,6 +36,10 @@ class Enquiry extends Model
 
     public function getShortlistedTalentsAttribute()
     {
+        if ($this->relationLoaded('resolvedShortlistedTalents')) {
+            return $this->getRelation('resolvedShortlistedTalents');
+        }
+
         $ids = $this->talent_profile_ids ?? [];
         if (empty($ids)) {
             return collect();

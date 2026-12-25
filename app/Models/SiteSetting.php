@@ -13,6 +13,8 @@ class SiteSetting extends Model
 
     public const CACHE_KEY = 'castlix_site_settings';
 
+    protected static ?array $memoryCache = null;
+
     protected $fillable = [
         'group',
         'key',
@@ -23,13 +25,23 @@ class SiteSetting extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => Cache::forget(self::CACHE_KEY));
-        static::deleted(fn () => Cache::forget(self::CACHE_KEY));
+        static::saved(fn () => static::clearCache());
+        static::deleted(fn () => static::clearCache());
+    }
+
+    public static function clearCache(): void
+    {
+        static::$memoryCache = null;
+        Cache::forget(self::CACHE_KEY);
     }
 
     public static function allSettings(): array
     {
-        return Cache::remember(self::CACHE_KEY, 3600, function () {
+        if (static::$memoryCache !== null) {
+            return static::$memoryCache;
+        }
+
+        return static::$memoryCache = Cache::remember(self::CACHE_KEY, 3600, function () {
             return static::pluck('value', 'key')->all();
         });
     }

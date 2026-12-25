@@ -578,4 +578,62 @@ class CastlixPlatformTest extends TestCase
         $adminCallHtml = $this->actingAs($admin)->get(route('admin.casting-calls.create'))->assertStatus(200)->getContent();
         $this->assertMatchesRegularExpression('/<option[^>]*value="' . $pune->id . '"[^>]*selected/i', $adminCallHtml);
     }
+
+    public function test_pune_service_pages_sitemap_seo_schema_and_distinct_photos(): void
+    {
+        $serviceUrls = [
+            '/services/modelling-portfolio-shoots-pune' => 'Modelling Portfolio Shoots in Pune',
+            '/services/casting-for-brands-pune' => 'Casting for Brands in Pune',
+            '/services/child-artists-pune' => 'Child Artists Casting in Pune',
+            '/services/actors-and-models-pune' => 'Actors and Models in Pune',
+        ];
+
+        $metaDescriptions = [];
+        foreach ($serviceUrls as $url => $heading) {
+            $html = $this->get($url)
+                ->assertStatus(200)
+                ->assertSee($heading)
+                ->assertSee('<link rel="canonical"', false)
+                ->getContent();
+
+            preg_match('/<meta name="description" content="([^"]*)"/i', $html, $match);
+            $this->assertNotEmpty($match[1] ?? '', "Missing meta description on {$url}");
+            $metaDescriptions[] = $match[1];
+        }
+        $this->assertCount(4, array_unique($metaDescriptions));
+
+        $this->get('/services/portfolio-packages')->assertStatus(301);
+        $this->get('/services/brand-partnerships')->assertStatus(301);
+
+        // Sitemap XML includes services, blogs, and talent
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('/services/modelling-portfolio-shoots-pune', false)
+            ->assertSee('/services/actors-and-models-pune', false)
+            ->assertSee('/blog', false);
+
+        // Schema.org LocalBusiness JSON-LD with Pune address & hidden placeholder social homepages
+        $homeResponse = $this->get('/')->assertStatus(200);
+        $homeResponse->assertSee('LocalBusiness', false)
+            ->assertSee('Pimple Saudagar', false)
+            ->assertSee('+91 9005004840', false)
+            ->assertDontSee('href="https://instagram.com"', false)
+            ->assertDontSee('href="https://youtube.com"', false)
+            ->assertDontSee('href="https://linkedin.com"', false);
+
+        // Custom dark & gold 404 page
+        $this->get('/non-existent-pune-route-404')
+            ->assertStatus(404)
+            ->assertSee('Error 404')
+            ->assertSee('Page Not Found');
+
+        // Testimonials & Team Members & Talent Profiles have no shared stock portraits
+        $teamPhotos = \App\Models\TeamMember::pluck('photo')->filter()->all();
+        $testimonialPhotos = \App\Models\Testimonial::pluck('photo')->filter()->all();
+        $talentPhotos = TalentProfile::pluck('cover_photo')->filter()->all();
+        $this->assertEmpty(array_intersect($teamPhotos, $testimonialPhotos));
+        $this->assertEmpty(array_intersect($teamPhotos, $talentPhotos));
+        $this->assertEmpty(array_intersect($testimonialPhotos, $talentPhotos));
+    }
 }

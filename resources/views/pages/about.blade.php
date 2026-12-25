@@ -1,4 +1,7 @@
-<x-layouts.app :title="$page?->meta_title ?: 'About Us — CASTLIX'" :metaDescription="$page?->meta_description">
+<x-layouts.app
+    :title="$page?->meta_title ?: 'About Us — CASTLIX Pune Casting & Production Agency'"
+    :metaDescription="$page?->meta_description ?: 'Learn about CASTLIX in Pimple Saudagar, Pune — connecting actors, models, and child artists with leading Indian filmmakers and commercial brands.'"
+>
     <section class="bg-navy-dark py-16 lg:py-24 border-b border-gold-primary/15">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">
@@ -8,7 +11,7 @@
                 {{ $page?->page_title ?? 'Where Extraordinary Faces Meet Iconic Productions' }}
             </h1>
             <p class="mt-5 text-base text-cream-light/75 max-w-2xl mx-auto leading-relaxed">
-                {{ $page?->subtitle ?? 'Headquartered in Mumbai with talent hubs across 8 major Indian cities, CASTLIX bridges emerging performers and seasoned screen artists with leading filmmakers, OTT platforms, and luxury fashion houses.' }}
+                {{ $page?->subtitle ?? 'Headquartered in Pimple Saudagar, Pune with talent hubs across 8 major Indian cities, CASTLIX bridges emerging performers and seasoned screen artists with leading filmmakers, OTT platforms, and luxury fashion houses.' }}
             </p>
         </div>
     </section>

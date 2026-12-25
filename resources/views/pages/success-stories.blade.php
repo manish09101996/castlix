@@ -1,4 +1,7 @@
-<x-layouts.app title="Success Stories & Our Work — CASTLIX">
+<x-layouts.app
+    title="Our Work & Success Stories — CASTLIX Pune"
+    metaDescription="Explore brand campaigns, TV commercials, OTT series, and fashion portfolios cast and produced by CASTLIX Pune."
+>
     <section class="bg-navy-dark py-16 border-b border-gold-primary/15">
         <div class="mx-auto max-w-4xl px-4 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Our Work</p>

@@ -1,4 +1,7 @@
-<x-layouts.app :title="$pageTitle . ' — CASTLIX'">
+<x-layouts.app
+    :title="$pageTitle . ' — CASTLIX Pune Talent Directory'"
+    :metaDescription="($pageSubtitle ? $pageSubtitle . ' ' : '') . 'Filter verified ' . strtolower($pageTitle) . ' by age, city, and skills with CASTLIX.'"
+>
     @php
         $selectedCities = array_map('strval', (array) ($filters['cities'] ?? []));
         $initialMinAge = (int) ($filters['min_age'] ?? $minAgeLimit);

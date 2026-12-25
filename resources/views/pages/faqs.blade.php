@@ -1,4 +1,7 @@
-<x-layouts.app title="Frequently Asked Questions — CASTLIX">
+<x-layouts.app
+    title="Frequently Asked Questions — CASTLIX Pune"
+    metaDescription="Answers to common questions on talent registration, child artist casting, portfolio shoots, and booking artists in Pune with CASTLIX."
+>
     <section class="bg-navy-dark py-16 border-b border-gold-primary/15">
         <div class="mx-auto max-w-4xl px-4 text-center">
             <p class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-primary">Help &amp; Guidance</p>

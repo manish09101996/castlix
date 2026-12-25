@@ -42,7 +42,10 @@
     }
 @endphp
 
-<x-layouts.app>
+<x-layouts.app
+    title="CASTLIX — Digital Casting Agency & Portfolio Studio in Pune"
+    metaDescription="CASTLIX is Pune's luxury digital casting agency and portfolio studio at Pimple Saudagar. Discover vetted actors, models, and child artists for brands and film."
+>
     <!-- 1. Cinematic Dark Hero -->
     <section class="relative overflow-hidden bg-[#06080E]">
         <!-- Subtle warm gold ambient glow behind right typography -->
@@ -150,12 +153,12 @@
 
                 @php
                     $serviceStripItems = [
-                        ['label' => 'Portfolio Packages', 'route' => route('contact'), 'icon' => 'camera'],
+                        ['label' => 'Portfolio Packages', 'route' => route('services.modelling-portfolio'), 'icon' => 'camera'],
                         ['label' => 'Digital Casting', 'route' => route('casting-directors'), 'icon' => 'clapper'],
                         ['label' => 'Talent Discovery', 'route' => route('talent.index'), 'icon' => 'users'],
-                        ['label' => 'Production Services', 'route' => route('success-stories'), 'icon' => 'play'],
+                        ['label' => 'Production Services', 'route' => route('services.actors-models'), 'icon' => 'play'],
                         ['label' => 'Casting Calls', 'route' => route('casting-calls.index'), 'icon' => 'star'],
-                        ['label' => 'Brand Partnerships', 'route' => route('contact'), 'icon' => 'handshake'],
+                        ['label' => 'Brand Partnerships', 'route' => route('services.casting-brands'), 'icon' => 'handshake'],
                     ];
                 @endphp
 

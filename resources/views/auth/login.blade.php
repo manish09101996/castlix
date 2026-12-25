@@ -1,4 +1,7 @@
-<x-layouts.app title="Login — CASTLIX">
+<x-layouts.app
+    title="Member Login — CASTLIX Pune"
+    metaDescription="Sign in to your CASTLIX account to manage your artist portfolio, audition applications, or casting director shortlists."
+>
     <section class="bg-navy-dark bg-navy-radial py-16 lg:py-24">
         <div class="mx-auto max-w-md px-4">
             <div class="rounded-3xl border border-gold-primary/25 bg-navy-card p-8 shadow-2xl">

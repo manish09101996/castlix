@@ -1,4 +1,7 @@
-<x-layouts.app :title="$castingCall->title . ' — CASTLIX Casting Call'">
+<x-layouts.app
+    :title="$castingCall->title . ' — CASTLIX Casting Call'"
+    :metaDescription="\Illuminate\Support\Str::limit(strip_tags($castingCall->description), 155)"
+>
     <section class="bg-navy-dark border-b border-gold-primary/15 py-12">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <a href="{{ route('casting-calls.index') }}" class="text-xs text-gold-primary hover:underline">&larr; Back to All Casting Calls</a>

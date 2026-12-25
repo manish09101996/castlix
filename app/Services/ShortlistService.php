@@ -9,23 +9,36 @@ use Illuminate\Support\Facades\Auth;
 
 class ShortlistService
 {
+    private ?string $memoKey = null;
+    private ?array $memoIds = null;
+
     public function getShortlistedIds(): array
     {
+        $key = Auth::check() ? 'u:' . Auth::id() : 's:' . session()->getId();
+
+        if ($this->memoKey === $key && $this->memoIds !== null) {
+            return $this->memoIds;
+        }
+
         if (Auth::check()) {
-            return Shortlist::where('user_id', Auth::id())
+            $ids = Shortlist::where('user_id', Auth::id())
+                ->pluck('talent_profile_id')
+                ->map(fn ($id) => (int) $id)
+                ->values()
+                ->all();
+        } else {
+            $sessionId = session()->getId();
+            $ids = Shortlist::where('session_id', $sessionId)
                 ->pluck('talent_profile_id')
                 ->map(fn ($id) => (int) $id)
                 ->values()
                 ->all();
         }
 
-        $sessionId = session()->getId();
+        $this->memoKey = $key;
+        $this->memoIds = $ids;
 
-        return Shortlist::where('session_id', $sessionId)
-            ->pluck('talent_profile_id')
-            ->map(fn ($id) => (int) $id)
-            ->values()
-            ->all();
+        return $ids;
     }
 
     public function getShortlistedProfiles(): Collection
@@ -44,6 +57,8 @@ class ShortlistService
 
     public function toggle(int $talentProfileId): bool
     {
+        $this->memoIds = null;
+
         if (Auth::check()) {
             $existing = Shortlist::where('user_id', Auth::id())
                 ->where('talent_profile_id', $talentProfileId)
@@ -82,6 +97,8 @@ class ShortlistService
 
     public function clearCurrent(): void
     {
+        $this->memoIds = null;
+
         if (Auth::check()) {
             Shortlist::where('user_id', Auth::id())->delete();
         } else {
@@ -91,6 +108,7 @@ class ShortlistService
 
     public function migrateSessionToUser(string $previousSessionId, User $user): void
     {
+        $this->memoIds = null;
         $sessionShortlists = Shortlist::where('session_id', $previousSessionId)->get();
 
         foreach ($sessionShortlists as $item) {

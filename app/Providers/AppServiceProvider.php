@@ -12,14 +12,14 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->singleton(ShortlistService::class);
     }
 
     public function boot(): void
     {
         Paginator::useTailwind();
 
-        View::composer('*', function ($view) {
+        View::composer('components.layouts.app', function ($view) {
             if (app()->runningInConsole() && ! app()->runningUnitTests()) {
                 return;
             }
