@@ -60,34 +60,34 @@
             <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-transparent to-[#06080E]/35"></div>
         </div>
 
-        <!-- Mobile / Tablet Collage -->
-        <div class="relative h-72 sm:h-96 w-full overflow-hidden lg:hidden">
+        <!-- Mobile / Tablet Full-Bleed Collage Background -->
+        <div class="pointer-events-none absolute inset-0 lg:hidden">
             <img src="{{ $heroImage }}"
                  alt="CASTLIX Luxury Talent Collage"
-                 class="h-full w-full object-cover object-center">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#06080E] via-[#06080E]/30 to-transparent"></div>
+                 class="h-full w-full object-cover object-center opacity-55">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#06080E]/70 via-[#06080E]/82 to-[#06080E]"></div>
         </div>
 
         <!-- Right Side Typography & Glassmorphic Action Cards -->
-        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 pt-4 sm:pb-14 lg:py-20">
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-14 lg:py-20">
             <div class="lg:ml-auto lg:w-[62%] xl:w-[58%]">
                 <div class="text-center">
-                    <h1 class="font-serif text-3xl sm:text-5xl xl:text-[3.35rem] font-normal leading-[1.14] tracking-tight text-white">
+                    <h1 class="font-serif text-[1.7rem] sm:text-5xl xl:text-[3.35rem] font-normal leading-[1.16] tracking-tight text-white">
                         <span class="block">{!! $highlightWord($heroTitleLine1, 'Face') !!}</span>
                         <span class="block mt-1">{!! $highlightWord($heroTitleLine2, 'Future') !!}</span>
                     </h1>
-                    <p class="mt-3 sm:mt-4 font-serif italic text-lg sm:text-2xl text-gold-primary tracking-wide">
+                    <p class="mt-2.5 sm:mt-4 font-serif italic text-base sm:text-2xl text-gold-primary tracking-wide">
                         {{ $heroTagline }}
                     </p>
                 </div>
 
                 <!-- 2 Side-by-Side Glassmorphic Cards -->
-                <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <div class="mt-6 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5">
                     <!-- Card 1: For Talent -->
-                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/75 backdrop-blur-md p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-4">
+                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/80 backdrop-blur-md p-4 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-3.5 sm:gap-4">
                         <div class="shrink-0 text-gold-primary">
                             <!-- Gold User-with-Star Outline Icon -->
-                            <svg class="h-11 w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
+                            <svg class="h-9 w-9 sm:h-11 sm:w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
                                 <circle cx="9.5" cy="7" r="3.25" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.25 19.5c0-3.1 2.8-5.25 6.25-5.25 1.15 0 2.22.25 3.12.68" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 12.25l1.05 2.15 2.38.34-1.72 1.67.41 2.37-2.12-1.12-2.12 1.12.41-2.37-1.72-1.67 2.38-.34 1.05-2.15z" />
@@ -98,7 +98,7 @@
                             <p class="mt-1 text-xs text-cream-light/75 leading-relaxed">
                                 Create your profile, book a portfolio and explore opportunities.
                             </p>
-                            <div class="mt-4">
+                            <div class="mt-3.5 sm:mt-4">
                                 <a href="{{ route('register') }}"
                                    class="inline-flex items-center gap-1.5 rounded-full bg-gold-primary px-4 py-2 text-xs font-semibold text-navy-dark shadow-md transition hover:bg-gold-hover">
                                     <span>Join CASTLIX</span>
@@ -109,10 +109,10 @@
                     </div>
 
                     <!-- Card 2: For Brands & Casting -->
-                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/75 backdrop-blur-md p-5 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-4">
+                    <div class="group rounded-2xl border border-gold-primary/35 bg-[#0B101D]/80 backdrop-blur-md p-4 sm:p-6 shadow-[0_16px_40px_rgba(0,0,0,0.45)] hover:border-gold-primary/70 transition duration-300 flex items-center gap-3.5 sm:gap-4">
                         <div class="shrink-0 text-gold-primary">
                             <!-- Gold Clapperboard Outline Icon -->
-                            <svg class="h-11 w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
+                            <svg class="h-9 w-9 sm:h-11 sm:w-11" fill="none" stroke="currentColor" stroke-width="1.45" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v8.5A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5V10z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 8.5l15.4-4.1a1 1 0 011.22.71l.58 2.15L4 10l-.5-1.5z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7.3l2 1.9M13 6l2 1.9" />
@@ -123,7 +123,7 @@
                             <p class="mt-1 text-xs text-cream-light/75 leading-relaxed">
                                 Discover artists, post casting requirements and plan productions.
                             </p>
-                            <div class="mt-4">
+                            <div class="mt-3.5 sm:mt-4">
                                 <a href="{{ route('contact') }}"
                                    class="inline-flex items-center gap-1.5 rounded-full bg-gold-primary px-4 py-2 text-xs font-semibold text-navy-dark shadow-md transition hover:bg-gold-hover">
                                     <span>Work With Us</span>
