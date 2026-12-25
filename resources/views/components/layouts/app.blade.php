@@ -59,7 +59,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-[13px] font-medium text-cream-light/85 whitespace-nowrap">
+                <nav class="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-[13px] font-medium text-cream-light/85 whitespace-nowrap">
                     <a href="{{ route('home') }}"
                        class="whitespace-nowrap {{ request()->routeIs('home') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
                         Home
@@ -96,7 +96,7 @@
                     <div class="relative shrink-0" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
                         <button type="button"
                                 @click="open = !open"
-                                class="inline-flex items-center gap-1 whitespace-nowrap {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs') ? 'text-gold-primary' : 'hover:text-gold-primary' }} transition">
+                                class="inline-flex items-center gap-1 whitespace-nowrap {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*') ? 'text-gold-primary' : 'hover:text-gold-primary' }} transition">
                             <span>Our Services</span>
                             <svg class="h-3.5 w-3.5 opacity-80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -107,6 +107,7 @@
                             <a href="{{ route('casting-calls.index') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Open Casting Calls</a>
                             <a href="{{ route('casting-directors') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">For Casting Directors</a>
                             <a href="{{ route('our-team') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Our Team</a>
+                            <a href="{{ route('blog.index') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">Blog</a>
                             <a href="{{ route('faqs') }}" class="block rounded-xl px-3.5 py-2 text-xs font-medium text-cream-light hover:bg-gold-primary/15 hover:text-gold-primary">FAQs</a>
                         </div>
                     </div>
@@ -119,11 +120,6 @@
                     <a href="{{ route('casting-calls.index') }}"
                        class="whitespace-nowrap {{ request()->routeIs('casting-calls.*') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
                         Casting Calls
-                    </a>
-
-                    <a href="{{ route('blog.index') }}"
-                       class="whitespace-nowrap {{ request()->routeIs('blog.*') ? 'text-gold-primary border-b border-gold-primary pb-1' : 'hover:text-gold-primary transition' }}">
-                        Blog
                     </a>
 
                     <a href="{{ route('contact') }}"
@@ -269,7 +265,7 @@
                     <button type="button"
                             @click="open = !open"
                             :aria-expanded="open"
-                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
+                            class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*', 'casting-directors', 'our-team', 'faqs', 'blog.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
                         <span>Our Services</span>
                         <svg class="h-4 w-4 shrink-0 transition-transform duration-200"
                              :class="open ? 'rotate-180 text-gold-primary' : 'opacity-80'"
@@ -281,6 +277,7 @@
                         <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Open Casting Calls</a>
                         <a href="{{ route('casting-directors') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">For Casting Directors</a>
                         <a href="{{ route('our-team') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Our Team</a>
+                        <a href="{{ route('blog.index') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">Blog</a>
                         <a href="{{ route('faqs') }}" @click="mobileMenuOpen = false" class="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream-light/85 hover:bg-gold-primary/15 hover:text-gold-primary transition">FAQs</a>
                     </div>
                 </div>
@@ -293,11 +290,6 @@
                 <a href="{{ route('casting-calls.index') }}" @click="mobileMenuOpen = false"
                    class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('casting-calls.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
                     Casting Calls
-                </a>
-
-                <a href="{{ route('blog.index') }}" @click="mobileMenuOpen = false"
-                   class="block rounded-xl px-3 py-2.5 font-medium {{ request()->routeIs('blog.*') ? 'bg-gold-primary/15 text-gold-primary' : 'text-cream-light hover:text-gold-primary' }} transition">
-                    Blog
                 </a>
 
                 <a href="{{ route('contact') }}" @click="mobileMenuOpen = false"
