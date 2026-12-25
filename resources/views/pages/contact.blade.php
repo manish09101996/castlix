@@ -1,3 +1,22 @@
+@php
+    $contactAddress = (! empty($settings['address']) && ! str_contains($settings['address'], 'Andheri West'))
+        ? $settings['address']
+        : '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune';
+    $contactEmail = (! empty($settings['contact_email']) && $settings['contact_email'] !== 'casting@castlix.com')
+        ? $settings['contact_email']
+        : 'contact.castlix@gmail.com';
+    $contactPhone = (! empty($settings['contact_phone']) && $settings['contact_phone'] !== '+91 98200 12345')
+        ? $settings['contact_phone']
+        : '+91 9005004840';
+    $rawWa = preg_replace('/\D+/', '', $settings['whatsapp_number'] ?? '');
+    if ($rawWa === '' || $rawWa === '919820012345') {
+        $rawWa = '919005004840';
+    } elseif (strlen($rawWa) === 10) {
+        $rawWa = '91' . $rawWa;
+    }
+    $waMsg = urlencode($settings['whatsapp_message'] ?? 'Hello CASTLIX, I would like to enquire about casting and talent.');
+@endphp
+
 <x-layouts.app title="Contact Us — CASTLIX">
     <section class="bg-navy-dark py-16 border-b border-gold-primary/15">
         <div class="mx-auto max-w-4xl px-4 text-center">
@@ -15,15 +34,21 @@
                 <div class="rounded-2xl bg-navy-primary text-cream-light p-8 shadow-xl space-y-6">
                     <div>
                         <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Pune Studio</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['address'] ?? '3rd Floor 308, 21 Vantage, PK Chowk near Life Ville, Pimple Saudagar, Pune' }}</p>
+                        <p class="mt-2 text-sm text-cream-light/85">{{ $contactAddress }}</p>
                     </div>
                     <div>
                         <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Direct Email</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_email'] ?? 'contact.castlix@gmail.com' }}</p>
+                        <a href="mailto:{{ $contactEmail }}" class="mt-2 inline-block text-sm text-cream-light/85 hover:text-gold-primary transition">{{ $contactEmail }}</a>
                     </div>
                     <div>
-                        <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Casting Hotline</p>
-                        <p class="mt-2 text-sm text-cream-light/85">{{ $settings['contact_phone'] ?? '+91 9005004840' }}</p>
+                        <p class="text-xs uppercase tracking-widest text-gold-primary font-semibold">Casting Hotline &amp; WhatsApp</p>
+                        <div class="mt-2 flex flex-wrap items-center gap-3">
+                            <a href="tel:+{{ ltrim(preg_replace('/\D+/', '', $contactPhone), '+') }}" class="text-sm text-cream-light/85 hover:text-gold-primary transition">{{ $contactPhone }}</a>
+                            <a href="https://wa.me/{{ $rawWa }}?text={{ $waMsg }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center rounded-full bg-emerald-500 px-3.5 py-1 text-xs font-semibold text-white hover:bg-emerald-400 transition">
+                                WhatsApp &rarr;
+                            </a>
+                        </div>
                     </div>
                     <div class="pt-4 border-t border-gold-primary/20">
                         <p class="text-xs text-cream-light/70">Operating Hours: {{ $settings['operating_hours'] ?? 'Mon – Sat, 10:00 AM – 7:30 PM IST' }}</p>
