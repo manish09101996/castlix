@@ -561,8 +561,6 @@
                         {{ $displayAddress }}<br>
                         <a href="mailto:{{ $displayEmail }}" class="hover:text-gold-primary transition">{{ $displayEmail }}</a><br>
                         <a href="tel:{{ $telHref }}" class="hover:text-gold-primary transition">{{ $displayPhone }}</a>
-                        &bull;
-                        <a href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}" target="_blank" rel="noopener noreferrer" class="text-gold-primary hover:underline">WhatsApp</a>
                     </p>
                 </div>
             </div>
