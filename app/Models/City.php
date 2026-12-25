@@ -39,6 +39,12 @@ class City extends Model
         return $query->where('is_active', true);
     }
 
+    public static function defaultId(string $preferredSlug = 'pune'): ?int
+    {
+        return static::where('slug', $preferredSlug)->value('id')
+            ?? static::active()->orderBy('name')->value('id');
+    }
+
     public function talentProfiles(): HasMany
     {
         return $this->hasMany(TalentProfile::class);

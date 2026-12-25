@@ -85,9 +85,10 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-gold-primary mb-1.5">City *</label>
+                                @php $defaultCityId = $cities->firstWhere('slug', 'pune')?->id ?? $cities->first()?->id; @endphp
                                 <select name="city_id" :required="role === 'talent'" class="input-luxury">
                                     @foreach($cities as $city)
-                                        <option value="{{ $city->id }}" @selected(old('city_id') == $city->id)>{{ $city->name }}</option>
+                                        <option value="{{ $city->id }}" @selected(old('city_id', $defaultCityId) == $city->id)>{{ $city->name }}</option>
                                     @endforeach
                                 </select>
                                 @error('city_id')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror

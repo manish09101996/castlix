@@ -563,4 +563,19 @@ class CastlixPlatformTest extends TestCase
         $this->assertDatabaseMissing('blogs', ['id' => $blog->id]);
         \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($imagePath);
     }
+
+    public function test_default_city_selection_is_pune_across_forms(): void
+    {
+        $pune = City::where('slug', 'pune')->firstOrFail();
+        $admin = User::where('email', 'admin@castlix.com')->firstOrFail();
+
+        $registerHtml = $this->get(route('register'))->assertStatus(200)->getContent();
+        $this->assertMatchesRegularExpression('/<option[^>]*value="' . $pune->id . '"[^>]*selected/i', $registerHtml);
+
+        $adminTalentHtml = $this->actingAs($admin)->get(route('admin.talent.create'))->assertStatus(200)->getContent();
+        $this->assertMatchesRegularExpression('/<option[^>]*value="' . $pune->id . '"[^>]*selected/i', $adminTalentHtml);
+
+        $adminCallHtml = $this->actingAs($admin)->get(route('admin.casting-calls.create'))->assertStatus(200)->getContent();
+        $this->assertMatchesRegularExpression('/<option[^>]*value="' . $pune->id . '"[^>]*selected/i', $adminCallHtml);
+    }
 }

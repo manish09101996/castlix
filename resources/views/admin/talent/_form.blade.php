@@ -38,9 +38,10 @@
     </div>
     <div>
         <label class="block text-xs font-semibold text-gold-primary mb-1">City *</label>
+        @php $defaultCityId = $cities->firstWhere('slug', 'pune')?->id ?? $cities->first()?->id; @endphp
         <select name="city_id" required class="input-luxury">
             @foreach($cities as $city)
-                <option value="{{ $city->id }}" @selected(old('city_id', $t?->city_id) == $city->id)>{{ $city->name }}</option>
+                <option value="{{ $city->id }}" @selected(old('city_id', $t?->city_id ?? $defaultCityId) == $city->id)>{{ $city->name }}</option>
             @endforeach
         </select>
     </div>

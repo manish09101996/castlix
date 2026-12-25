@@ -106,7 +106,7 @@
                         </div>
                         <div class="rounded-2xl border border-gold-primary/15 bg-navy-card p-4">
                             <p class="text-[11px] uppercase tracking-wider text-gold-primary">Home Base</p>
-                            <p class="mt-1 font-serif text-xl text-cream-light">{{ $talent->city?->name ?? 'Mumbai' }}</p>
+                            <p class="mt-1 font-serif text-xl text-cream-light">{{ $talent->city?->name ?? 'Pune' }}</p>
                         </div>
                     </div>
 

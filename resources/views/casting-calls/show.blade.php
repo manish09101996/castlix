@@ -56,7 +56,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-charcoal-text/70 mb-1">Current City *</label>
-                            <input type="text" name="city" value="{{ old('city', auth()->user()?->talentProfile?->city?->name) }}" required class="input-cream">
+                            <input type="text" name="city" value="{{ old('city', auth()->user()?->talentProfile?->city?->name ?? 'Pune') }}" required class="input-cream">
                             @error('city')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
                         </div>
                         <div>
